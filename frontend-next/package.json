@@ -1,0 +1,29 @@
+{
+  "name": "asateel-erp-frontend-next",
+  "version": "1.0.0",
+  "private": true,
+  "description": "منصة أساطيل ERP — واجهة المستخدم المبنية بإطار Next.js (App Router + React + TypeScript) والمربوطة مع NestJS Backend",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "next": "^15.1.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Asateel ERP - Software Requirements Specification (SRS)</title>
+<style>
+
+@page {
+    size: A4 portrait;
+    margin: 18mm 15mm 18mm 15mm;
+    @bottom-center {
+        content: counter(page);
+        font-size: 8pt;
+        color: #64748b;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+body {
+    font-size: 9.5pt;
+    line-height: 1.6;
+    color: #1e293b;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 22pt;
+    font-weight: 800;
+    color: #0f172a;
+    border-bottom: 3px solid #0284c7;
+    padding-bottom: 6pt;
+    margin-top: 0;
+    margin-bottom: 12pt;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+h2 {
+    font-size: 15pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 4pt;
+    margin-top: 20pt;
+    margin-bottom: 10pt;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #0369a1;
+    margin-top: 14pt;
+    margin-bottom: 6pt;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+h4 {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 10pt;
+    margin-bottom: 4pt;
+}
+
+p, ul, ol {
+    margin-top: 4pt;
+    margin-bottom: 8pt;
+}
+
+li {
+    margin-bottom: 3pt;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14pt 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+th {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    padding: 7pt 9pt;
+    border: 1px solid #0f172a;
+}
+
+td {
+    padding: 6pt 9pt;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background-color: #f8fafc !important;
+}
+
+code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8.5pt;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    padding: 1.5pt 4pt;
+    border-radius: 3pt;
+    border: 1px solid #e2e8f0;
+}
+
+pre {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    padding: 10pt 12pt;
+    border-radius: 6pt;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8pt;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin: 10pt 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+pre code {
+    background-color: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: inherit !important;
+}
+
+/* Styled Spec Blocks */
+.spec-card {
+    background-color: #f8fafc !important;
+    border: 1px solid #cbd5e1;
+    border-radius: 6pt;
+    padding: 10pt 12pt;
+    margin: 12pt 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8.2pt;
+    line-height: 1.45;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #0f172a;
+}
+
+.diagram-card {
+    background-color: #f8fafc !important;
+    border: 1px solid #94a3b8;
+    border-radius: 6pt;
+    padding: 10pt 12pt;
+    margin: 12pt 0;
+    font-family: 'Consolas', monospace;
+    font-size: 8pt;
+    line-height: 1.4;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.diagram-badge {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2pt 6pt;
+    border-radius: 3pt;
+    margin-bottom: 6pt;
+    text-transform: uppercase;
+}
+
+.header-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+    color: #ffffff;
+    padding: 18pt 20pt;
+    border-radius: 8pt;
+    margin-bottom: 22pt;
+    border-left: 6px solid #0284c7;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.header-banner.rtl {
+    border-left: none;
+    border-right: 6px solid #0284c7;
+}
+
+.header-banner h1 {
+    color: #ffffff !important;
+    border-bottom: none !important;
+    margin-bottom: 6pt !important;
+    font-size: 20pt !important;
+}
+
+.header-banner p {
+    color: #94a3b8;
+    margin: 2pt 0;
+    font-size: 9pt;
+}
+
+.meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6pt;
+    margin-top: 10pt;
+}
+
+.meta-tag {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #38bdf8;
+    padding: 2pt 8pt;
+    border-radius: 4pt;
+    font-size: 8pt;
+    font-weight: 600;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    margin: 18pt 0;
+}
+
+
+body {
+    font-family: 'Segoe UI', 'Calibri', 'Arial', sans-serif;
+    direction: ltr;
+    text-align: left;
+}
+th {
+    text-align: left;
+}
+.spec-card {
+    border-left: 5px solid #0284c7;
+}
+
+</style>
+</head>
+<body>
+<h1>Software Requirements Specification (SRS)</h1>
+<h2>Asateel ERP (نظام أساطيل لإدارة وتشغيل الأساطيل وسماسرة التوصيل)</h2>
+<h3>Multi-Tenant Fleet Operations, 3PL Broker Management &amp; Sovereign Compliance SaaS</h3>
+<hr />
+<p><strong>Document Identifier:</strong> ASATEEL-SRS-2026-V1.0<br />
+<strong>Standard Compliance:</strong> IEEE Std 830-1998 &amp; ISO/IEC/IEEE 29148:2018<br />
+<strong>Status:</strong> Approved for Engineering Baseline<br />
+<strong>Security Classification:</strong> Enterprise Confidential / Sovereign Restricted  </p>
+<hr />
+<h2>1. Introduction</h2>
+<h3>1.1 Purpose &amp; Target Audience</h3>
+<p>This Software Requirements Specification (SRS) defines the complete functional, non-functional, interface, behavioral, and regulatory requirements for the <strong>Asateel ERP</strong> platform. It provides a formal, verifiable contract between system stakeholders, engineering teams, quality assurance (QA), enterprise clients, and external regulatory auditors.</p>
+<p>Target Audience breakdown:<br />
+- <strong>Backend Engineers:</strong> Implementation contract for API schemas, idempotency rules, transactional boundaries, state transitions, and Row-Level Security (RLS) enforcement.<br />
+- <strong>Frontend Engineers:</strong> Detailed specifications for UI behaviors, responsive breakpoints, state hydrations, input validations, Arabic RTL layouts, and tenant workspace adaptations.<br />
+- <strong>Quality Assurance &amp; Verification Engineers:</strong> Acceptance test criteria, failure paths, boundary conditions, and test harness definitions mapped directly via the Requirements Traceability Matrix (RTM).<br />
+- <strong>DevOps &amp; Site Reliability Engineers (SRE):</strong> Infrastructure topology, non-functional latency/throughput targets, automated health probes, database clustering, and zero-downtime rolling deployment constraints.<br />
+- <strong>Product Owners &amp; Solutions Architects:</strong> Scope boundaries, domain logic verification, and functional traceability against client service level agreements (SLAs).<br />
+- <strong>Enterprise Clients &amp; Regulators (TGA, MHRSD, ZATCA):</strong> Statutory compliance verifications regarding the Saudi Wage Protection System (WPS), Transport General Authority (TGA), electronic invoicing, and Personal Data Protection Law (PDPL).</p>
+<h3>1.2 System Scope</h3>
+<p><strong>Asateel ERP</strong> is an enterprise-grade, multi-tenant Vertical Software-as-a-Service (SaaS) and Enterprise Resource Planning (ERP) platform designed for large-scale last-mile delivery organizations, fleet management enterprises, and logistics aggregators operating in Saudi Arabia (KSA) and the wider Gulf Cooperation Council (GCC).</p>
+<h4>In-Scope System Capabilities:</h4>
+<ol>
+<li><strong>Multi-Tenancy &amp; Sovereign Isolation:</strong> Strict Logical Row-Level Security (RLS) tenant isolation supporting independent corporate accounts with isolated schemas, custom branding, and localized fiscal calendars.</li>
+<li><strong>Tri-Modal Fleet Architecture:</strong> Native structural support for three operating topologies configured per tenant:</li>
+<li><code>DIRECT_FLEET</code>: Captive company-owned vehicles and directly sponsored drivers.</li>
+<li><code>BROKERS_ONLY</code>: 100% outsourced fleet operations managed through third-party logistics (3PL) fleet brokers and delivery subcontractors.</li>
+<li><code>HYBRID</code>: Concurrent operational routing and financial settlements across both captive corporate assets and 3PL brokers.</li>
+<li><strong>Daily Sheet Ingestion &amp; Automated Normalization:</strong> Ingestion, visual column mapping, parsing, deduplication, and algorithmic discrepancy reconciliation of operational sheets from diverse platform sources (e.g., HungerStation, Amazon DSP, Jahez, Toyou, Keeta, Noon).</li>
+<li><strong>Driver Lifecycle, Human Capital &amp; WPS Payroll:</strong> End-to-end personnel records, dynamic compensation models (fixed wage, tiered commission per drop, hybrid guaranteed floors), automatic deduction calculations, and one-click Wage Protection System (WPS) standard <code>.SIF</code> (Salary Information File) export formatted for Saudi Arabian Ministry of Human Resources and Social Development (MHRSD) banking rails.</li>
+<li><strong>Asset Fleet Tracking &amp; Digital Custody:</strong> Vehicle registry, Istemarah/MVPI renewal tracking, preventative maintenance schedules, and tamper-resistant digital handover custody logbooks featuring compulsory 4-angle photo uploads and digital signature capture.</li>
+<li><strong>Traffic Violations Reconciliation Engine:</strong> Programmatic ingestion of Saher/Efaa traffic fines, temporal association down to the second against active vehicle check-out sessions, and fine recovery ledger workflows.</li>
+<li><strong>Immutable Cryptographic Audit Trail:</strong> General ledger accounting entries and critical operational overrides protected by continuous SHA-256 hash chaining to ensure forensic non-repudiation.</li>
+<li><strong>Role-Based Access Control (RBAC):</strong> Granular permission catalog mapping operational access across corporate hierarchies.</li>
+</ol>
+<h4>Out-of-Scope System Boundaries:</h4>
+<ul>
+<li>Autonomous vehicular autopilot telematics or low-level Controller Area Network (CAN bus) hardware microcontroller firmware flashing.</li>
+<li>Consumer-facing mobile ordering apps (end-users order food/goods via commercial aggregator apps; Asateel ERP operates exclusively in the delivery fulfillment, contractor oversight, and fleet back-office layers).</li>
+<li>Core interbank settlement processing (Asateel ERP outputs validated WPS SIF files and Sarie payment gateway batches, but does not operate as a licensed custodial banking depository).</li>
+</ul>
+<h3>1.3 Definitions, Acronyms, and Abbreviations</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Term / Acronym</th>
+<th style="text-align: left;">Full Definition &amp; Domain Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>3PL</strong></td>
+<td style="text-align: left;">Third-Party Logistics. Subcontractor broker entities providing outsourced drivers and fleets.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>API</strong></td>
+<td style="text-align: left;">Application Programming Interface (HTTP/REST, WebSocket, and Webhook interfaces).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>CR</strong></td>
+<td style="text-align: left;">Commercial Registration (السجل التجاري) issued by the Saudi Ministry of Commerce.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Dry-Run</strong></td>
+<td style="text-align: left;">Test execution of validation/reconciliation rules without mutating persistent database records.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Efaa (إيفاء)</strong></td>
+<td style="text-align: left;">National platform for government violations and traffic fines in the Kingdom of Saudi Arabia.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ERP</strong></td>
+<td style="text-align: left;">Enterprise Resource Planning system.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>GOSI</strong></td>
+<td style="text-align: left;">General Organization for Social Insurance (المؤسسة العامة للتأمينات الاجتماعية).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Hash Chain</strong></td>
+<td style="text-align: left;">Cryptographic sequence where each record's checksum incorporates the preceding record's hash.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Idempotency Key</strong></td>
+<td style="text-align: left;">Unique client-generated UUID header preventing duplicate processing of write transactions.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MHRSD</strong></td>
+<td style="text-align: left;">Ministry of Human Resources and Social Development (وزارة الموارد البشرية والتنمية الاجتماعية).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>MVPI</strong></td>
+<td style="text-align: left;">Motor Vehicle Periodic Inspection (الفحص الفني الدوري للمركبات).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NFR</strong></td>
+<td style="text-align: left;">Non-Functional Requirement (ISO/IEC 25010 compliant).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>PDPL</strong></td>
+<td style="text-align: left;">Personal Data Protection Law of Saudi Arabia (نظام حماية البيانات الشخصية).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RBAC</strong></td>
+<td style="text-align: left;">Role-Based Access Control. Granular security model granting rights to user roles.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RLS</strong></td>
+<td style="text-align: left;">Row-Level Security. Database isolation mechanism restricting queries by <code>tenant_id</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RTM</strong></td>
+<td style="text-align: left;">Requirements Traceability Matrix.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SLA</strong></td>
+<td style="text-align: left;">Service Level Agreement defining contractual fulfillment performance, drop limits, and surge rates.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SIF</strong></td>
+<td style="text-align: left;">Standard Salary Information File mandated by the Saudi Central Bank (SAMA) for WPS salary disbursement.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TGA</strong></td>
+<td style="text-align: left;">Transport General Authority (الهيئة العامة للنقل) regulating commercial transport in KSA.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Visual Mapper</strong></td>
+<td style="text-align: left;">Interactive drag-and-drop schema mapping interface matching dynamic Excel sheets to ERP fields.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WPS</strong></td>
+<td style="text-align: left;">Wage Protection System (نظام حماية الأجور). Mandatory regulatory payroll verification mechanism.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ZATCA</strong></td>
+<td style="text-align: left;">Zakat, Tax and Customs Authority (هيئة الزكاة والضريبة والجمارك).</td>
+</tr>
+</tbody>
+</table>
+<h3>1.4 References &amp; Standards Compliance</h3>
+<ol>
+<li><strong>IEEE Std 830-1998:</strong> IEEE Recommended Practice for Software Requirements Specifications.</li>
+<li><strong>ISO/IEC/IEEE 29148:2018:</strong> Systems and software engineering — Life cycle processes — Requirements engineering.</li>
+<li><strong>ISO/IEC 25010:2011:</strong> Systems and software engineering — Systems and software Quality Requirements and Evaluation (SQuaRE) — System and software quality models.</li>
+<li><strong>RFC 2119:</strong> Key words for use in RFCs to Indicate Requirement Levels (MUST, SHALL, SHOULD, MAY).</li>
+<li><strong>RFC 7519:</strong> JSON Web Token (JWT) Architecture and Claims Specification.</li>
+<li><strong>KSA Royal Decree No. M/19 (PDPL):</strong> Saudi National Personal Data Protection Law and regulatory executive bylaws.</li>
+<li><strong>Saudi Central Bank (SAMA) &amp; MHRSD WPS:</strong> Technical Specification for Salary Information File (SIF v4.2).</li>
+<li><strong>ZATCA E-Invoicing (Fatoora Phase 2):</strong> Technical Implementation Standards for Electronic Tax Invoices and Debit/Credit Notes.</li>
+<li><strong>OWASP Top 10 (2021/2025):</strong> Standard for Web Application Security and API Threat Mitigation.</li>
+</ol>
+<hr />
+<h2>2. Overall Description</h2>
+<h3>2.1 Product Perspective &amp; System Context</h3>
+<p>Asateel ERP is an enterprise multi-tenant cloud application operating at the nexus of operational telemetry, logistics dispatching, contract reconciliation, and sovereign compliance.</p>
+<div class="diagram-card"><span class="diagram-badge">System Architecture Diagram</span><pre style="margin:4pt 0; padding:0; background:transparent!important; color:#0f172a!important;"><code>flowchart TB
+    subgraph External_Ecosystem [External Ecosystem & Regulators]
+        TGA[TGA Wasl / Shomoos APIs]
+        MHRSD[MHRSD WPS Banking Rails]
+        EFAA[Efaa / Absher Traffic Fines]
+        ZATCA[ZATCA Fatoora Phase 2]
+        AGGREGATORS[Delivery Channels & 3PLs\nHungerStation / Amazon / Jahez]
+    end
+
+    subgraph Asateel_ERP_Boundary [Asateel ERP Sovereign Cloud Platform]
+        GATEWAY[Next.js 15 Edge Router & Reverse Proxy]
+        API_CORE[NestJS 11 Micro-Kernel Core Engine]
+
+        subgraph Core_Engines [Enterprise Processing Subsystems]
+            TENANT_MGR[Multi-Tenant & RLS Isolation Manager]
+            RECON_ENG[Multi-Source Sheet Ingestion & Reconciliation]
+            PAYROLL_ENG[WPS Payroll & 3PL Settlement Calculator]
+            ASSET_ENG[Vehicle Registry & 4-Angle Digital Custody]
+            LEDGER_ENG[Immutable SHA-256 Cryptographic Audit Ledger]
+        end
+
+        subgraph Data_Storage [Persistent Data Tier]
+            RLS_DB[(Multi-Tenant Relational Store\nPostgreSQL 16 + RLS)]
+            VAULT[(Encrypted Document & Proof Vault\nAES-256 S3 Compatible)]
+        end
+    end
+
+    AGGREGATORS -->|Daily Delivery Sheets / CSV / API| GATEWAY
+    GATEWAY --> API_CORE
+    API_CORE --> TENANT_MGR
+    TENANT_MGR --> RECON_ENG
+    TENANT_MGR --> PAYROLL_ENG
+    TENANT_MGR --> ASSET_ENG
+    TENANT_MGR --> LEDGER_ENG
+
+    Core_Engines -->|Tenant-Bounded SQL| RLS_DB
+    ASSET_ENG -->|Signed Media URLs| VAULT
+
+    PAYROLL_ENG -->|Export SIF v4.2| MHRSD
+    ASSET_ENG -->|Vehicle Telematics Sync| TGA
+    LEDGER_ENG -->|ZATCA XML Invoicing| ZATCA
+    ASSET_ENG -->|Fine Ingestion| EFAA</code></pre></div>
+
+<h3>2.2 Core Modules Overview</h3>
+<p>The system architecture decomposes into eleven (11) interconnected operational modules:<br />
+1. <strong>MOD-01: Multi-Tenant Workspace &amp; Identity Engine:</strong> Manages tenant provisioning, corporate profiles, operating mode toggling (<code>DIRECT_FLEET</code>, <code>BROKERS_ONLY</code>, <code>HYBRID</code>), authentication, and session security.<br />
+2. <strong>MOD-02: Live Operations Dashboard (Live Ops):</strong> Visualizes real-time delivery throughput, operational pulses, driver field allocations, and active dispatch channel telemetry.<br />
+3. <strong>MOD-03: Fleet Channels &amp; 3PL Directory:</strong> Catalogues captive corporate operational zones, independent 3PL logistics brokers, integration endpoints, and corporate credentials.<br />
+4. <strong>MOD-04: Dynamic Contracts &amp; Tiered Pricing Engine:</strong> Formulates SLA terms, dynamic commission slabs, surge multipliers, per-drop base fees, and volume incentives.<br />
+5. <strong>MOD-05: Multi-Source Sheet Ingestion &amp; Reconciliation:</strong> Handles batch uploads of external performance spreadsheets, visual schema mapping, parsing, automated mismatch detection, and ledger post-backs.<br />
+6. <strong>MOD-06: Human Capital &amp; Driver Profiles:</strong> Complete administrative records for couriers, employment authorization cards, sponsorship tracking, and operational wage models.<br />
+7. <strong>MOD-07: Vehicle Fleet Registry &amp; Maintenance:</strong> Tracks operational assets, license plates, technical inspections, MVPI validity, insurance policies, and maintenance work orders.<br />
+8. <strong>MOD-08: Digital Custody &amp; Vehicle Handover:</strong> Governs mobile check-out and check-in workflows with compulsory 4-angle vehicle photography and odometer validation.<br />
+9. <strong>MOD-09: Traffic Violations &amp; Saher Deductions:</strong> Ingests government traffic fines, matches timestamps against vehicle handovers, determines driver liability, and automates payroll recovery.<br />
+10. <strong>MOD-10: Payroll &amp; Sovereign WPS SIF Generation:</strong> Aggregates net earnings, bonuses, deductions, and fuel surcharges, generating official SAMA/MHRSD <code>.SIF</code> files for banking disbursement.<br />
+11. <strong>MOD-11: Immutable Audit Trail &amp; General Ledger:</strong> Maintains an append-only accounting ledger with SHA-256 tamper-evident hash chaining.</p>
+<h3>2.3 User Classes &amp; Detailed RBAC Matrix</h3>
+<p>The system enforces strict Role-Based Access Control (RBAC). The operational permissions matrix is detailed below:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Permission Code</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: center;">Super Admin</th>
+<th style="text-align: center;">Operations Manager</th>
+<th style="text-align: center;">Financial Controller</th>
+<th style="text-align: center;">Yard Supervisor</th>
+<th style="text-align: center;">Compliance Officer</th>
+<th style="text-align: center;">3PL Broker Admin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>TENANT_ADMIN_ALL</code></td>
+<td style="text-align: left;">Full administrative control over tenant settings and users</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LIVE_OPS_VIEW</code></td>
+<td style="text-align: left;">Access real-time operational feeds and active driver telemetry</td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;"><strong>R (Scoped)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PARTNERS_MANAGE</code></td>
+<td style="text-align: left;">Create and modify operational sectors, contracts, and 3PL brokers</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CONTRACTS_PRICING</code></td>
+<td style="text-align: left;">Modify commission brackets, surge tiers, and pricing rules</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SHEET_INGEST_RUN</code></td>
+<td style="text-align: left;">Upload, map, and reconcile operational delivery sheets</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DRIVERS_MANAGE</code></td>
+<td style="text-align: left;">Register drivers, update iqama/national IDs, and assign vehicles</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;"><strong>R/W (Scoped)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>VEHICLES_MANAGE</code></td>
+<td style="text-align: left;">Register vehicles, track MVPI/Istemarah, and schedule maintenance</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CUSTODY_HANDOVER</code></td>
+<td style="text-align: left;">Perform digital custody inspections and sign off handovers</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>VIOLATIONS_POST</code></td>
+<td style="text-align: left;">Ingest Saher fines, reconcile liability, and schedule deductions</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PAYROLL_WPS_EXEC</code></td>
+<td style="text-align: left;">Finalize monthly payroll, compute net payouts, and export SIF</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEDGER_AUDIT_VIEW</code></td>
+<td style="text-align: left;">Inspect immutable audit trails and verify SHA-256 cryptographic chain</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>R</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>R/W</strong></td>
+<td style="text-align: center;">-</td>
+</tr>
+</tbody>
+</table>
+<p><em>Legend: <code>R/W</code> = Full Read/Write/Execute; <code>R</code> = Read-Only; <code>-</code> = Unauthorized (HTTP 403 Forbidden); <code>Scoped</code> = Restricted strictly to tenant records associated with the user's specific 3PL entity.</em></p>
+<h3>2.4 Operating Environment &amp; Infrastructure Constraints</h3>
+<ul>
+<li><strong>Client Web Browsers:</strong> Google Chrome (v110+), Mozilla Firefox (v115+), Apple Safari (v16.4+), Microsoft Edge (v110+). Mandatory bidirectional RTL layout support with standard Arabic typography (Cairo font family).</li>
+<li><strong>Mobile Handheld Browsers:</strong> Mobile Safari (iOS 16+), Chrome for Android (Android 12+). Camera interface access required for custody photo captures.</li>
+<li><strong>Backend Host Infrastructure:</strong> Linux (Ubuntu LTS 22.04 or Red Hat Enterprise Linux 9), x86_64 or ARM64 architecture, containerized via OCI-compliant runtime (Docker / containerd).</li>
+<li><strong>Database Engine:</strong> PostgreSQL 16 Enterprise with Row-Level Security (RLS) enabled, connection pooling (PgBouncer), and continuous WAL archiving.</li>
+<li><strong>Cache &amp; Ephemeral Broker:</strong> Redis 7.2+ with Cluster mode enabled for session caches, rate-limiting counters, and Pub/Sub event broadcasting.</li>
+</ul>
+<h3>2.5 Design &amp; Implementation Constraints</h3>
+<ol>
+<li><strong>Sovereignty &amp; Data Residency (PDPL Constraint):</strong> All databases, object storage volumes, and server infrastructure processing Saudi citizen or resident identity records (Iqama, National ID, Biometrics) MUST physically reside within data centers inside the Kingdom of Saudi Arabia.</li>
+<li><strong>Statutory Payroll Standard (WPS Constraint):</strong> The payroll engine MUST generate SIF text files formatted strictly according to SAMA WPS Specification Version 4.2 without byte-order marks (BOM), encoded in UTF-8, with lines delimited by <code>\r\n</code>.</li>
+<li><strong>Tamper-Evident Hashing (Forensic Audit Constraint):</strong> Every general ledger journal entry MUST contain an immutable SHA-256 signature calculated over: <code>ID:ENTRY_TYPE:AMOUNT:PREV_HASH</code>. Modification of historical records MUST result in verifiable chain invalidation.</li>
+<li><strong>Idempotency Guarantees:</strong> All write-heavy API endpoints mutating financial state or vehicle ownership MUST require a valid UUIDv4 <code>Idempotency-Key</code> header. Duplicate submissions within 86,400 seconds MUST return the original cached response with status code <code>200 OK</code>.</li>
+</ol>
+<h3>2.6 Assumptions &amp; Dependencies</h3>
+<ul>
+<li>Stable upstream network connectivity to Saudi government compliance APIs (TGA Wasl, Absher/Efaa, ZATCA Sandbox/Production).</li>
+<li>Mobile devices deployed in custody inspection yards MUST possess a functioning camera capable of capturing photos at a minimum resolution of 1280x720 pixels.</li>
+<li>Tenant corporate users must possess valid commercial registrations and official company bank accounts registered with local Saudi clearinghouse banks.</li>
+</ul>
+<hr />
+<h2>3. Specific System Requirements</h2>
+<h3>3.1 External Interface Requirements</h3>
+<h4>3.1.1 User Interfaces (UI/UX)</h4>
+<ul>
+<li>The UI MUST be rendered in Right-to-Left (RTL) mode by default, supporting instant dynamic toggle to Left-to-Right (LTR) for English language users.</li>
+<li>Responsive breakpoints: Mobile (<code>xs</code>: &lt;640px), Tablet (<code>md</code>: 640px–1024px), Desktop (<code>lg</code>: 1024px–1280px), Large Display (<code>xl</code>: &gt;1280px).</li>
+<li>Navigation MUST be accessible via a persistent right sidebar on desktop, collapsing to an off-canvas drawer on mobile devices.</li>
+<li>High-contrast visual status indicators: Success (<code>#10B981</code>), Warning/Review (<code>#F59E0B</code>), Danger/Critical (<code>#EF4444</code>), Brand Primary (<code>#0F172A</code>), Brand Secondary (<code>#0284C7</code>).</li>
+</ul>
+<h4>3.1.2 Hardware &amp; Peripheral Interfaces</h4>
+<ul>
+<li>The web application MUST interface with mobile camera hardware via the HTML5 <code>MediaDevices.getUserMedia()</code> API or standard file capture input (<code>capture="environment"</code>) to acquire 4-angle vehicle inspection photographs directly on mobile browsers without native application wrappers.</li>
+<li>Handheld barcode/QR scanners operating in HID keyboard emulation mode MUST be supported for automated parsing of Vehicle Identification Numbers (VIN) and Driver National IDs in search fields.</li>
+</ul>
+<h4>3.1.3 Software Interfaces &amp; Third-Party Integrations</h4>
+<ul>
+<li><strong>WPS Banking Rails:</strong> Export interface generating RFC-compliant flat files (<code>.SIF</code>) for upload to corporate online banking portals (Al Rajhi Corporate, SNB AlAhli e-Corp, Riyad Bank, etc.).</li>
+<li><strong>TGA Wasl Gateway:</strong> REST/JSON integration transmitting driver registration and commercial vehicle telemetry data to the Transport General Authority monitoring hub.</li>
+<li><strong>Efaa / Traffic Violations Source:</strong> Ingestion adapter parsing electronic traffic violation notices containing: Violation Number, Plate Characters, Timestamp, Fine Amount (SAR), and Geographical City.</li>
+</ul>
+<h4>3.1.4 Communications Interfaces &amp; Protocols</h4>
+<ul>
+<li><strong>Transport Security:</strong> All client-to-server and server-to-server communications MUST utilize HTTPS enforcing TLS 1.3 with forward secrecy ciphers (TLS 1.2 permitted as minimum fallback; TLS 1.0 and 1.1 strictly blocked).</li>
+<li><strong>Real-Time Telemetry:</strong> Bi-directional operational metrics and notification banners MUST be transmitted over secure WebSockets (<code>wss://</code>) utilizing JSON framing.</li>
+<li><strong>Asynchronous Webhooks:</strong> Downstream notifications (e.g., sheet reconciliation completion) MUST be dispatched via HTTP POST with <code>X-Asateel-Signature-256</code> HMAC headers computed using the tenant's secret signing key.</li>
+</ul>
+<hr />
+<h3>3.2 Detailed Functional Requirements (Module-by-Module)</h3>
+<h4>MOD-01: Multi-Tenant Workspace &amp; Identity Engine</h4>
+<div class="spec-card">### FR-AUTH-001: Multi-Tenant Corporate Registration & Operating Mode Provisioning
+- Requirement ID: FR-AUTH-001
+- Importance / Priority: Critical (Must-Have)
+- Primary Actor: Enterprise Onboarding Administrator
+- Trigger / Preconditions: Public unauthenticated visitor navigates to `/register`.
+- Inputs & Data Validation:
+  * `company_name`: String, mandatory, 3 to 150 characters.
+  * `commercial_reg`: String, mandatory, exactly 10 digits (regex: `^[0-9]{10}$`).
+  * `operating_mode`: Enum, mandatory, one of: `['DIRECT_FLEET', 'BROKERS_ONLY', 'HYBRID']`.
+  * `admin_name`: String, mandatory, 3 to 100 characters.
+  * `admin_email`: String, mandatory, valid RFC 5322 email format.
+  * `admin_phone`: String, mandatory, Saudi mobile format (regex: `^\+9665[0-9]{8}$`).
+  * `admin_password`: String, mandatory, min 12 characters including uppercase, lowercase, number, and special character.
+- Execution Logic & Step-by-Step Processing:
+  1. Validate incoming JSON payload against validation constraints.
+  2. Query database to confirm uniqueness of `commercial_reg` and `admin_email`. If duplicate exists, abort.
+  3. Generate unique alphanumeric tenant identifier: `TENANT-[COUNTRY_CODE]-[RANDOM_INT]`.
+  4. Hash `admin_password` using Argon2id with recommended OWASP memory/time parameters (memory: 64MB, iterations: 3, parallelism: 1).
+  5. Open atomic database transaction:
+     a. Insert tenant master record with selected `operating_mode`, `is_active = true`, and initialization defaults.
+     b. Insert primary tenant admin user in `users` table with `role = 'SUPER_ADMIN'` and default permission `TENANT_ADMIN_ALL`.
+     c. Seed initial chart of accounts and audit trail baseline with cryptographic genesis record.
+  6. Commit transaction.
+  7. Generate initial session JWT containing claims: `{ sub: userId, tenant_id: tenantId, mode: operatingMode, role: 'SUPER_ADMIN' }`.
+- Outputs & Response Contracts:
+  * HTTP Status Code: 201 Created.
+  * Response Payload:
+    {
+      "success": true,
+      "message": "تم إنشاء حساب المنشأة وتخصيص بيئة العمل بنجاح",
+      "tenant": {
+        "id": "TENANT-KSA-04",
+        "company_name": "شركة ركائز الشرق للخدمات اللوجستية",
+        "commercial_reg": "1010889922",
+        "operating_mode": "HYBRID",
+        "is_active": true
+      },
+      "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "token_type": "Bearer",
+      "expires_in": 86400
+    }
+- Negative Scenarios & Error Handling:
+  * Invalid CR or Phone Format: HTTP 400 Bad Request with JSON error breakdown:
+    { "error_code": "ERR_VALIDATION_FAILED", "field_errors": { "commercial_reg": "السجل التجاري يجب أن يتكون من 10 أرقام دقيقة" } }
+  * Duplicate Commercial Registration: HTTP 409 Conflict:
+    { "error_code": "ERR_TENANT_EXISTS", "message": "المنشأة مسجلة مسبقاً برقم السجل التجاري المدخل" }
+  * Database Transaction Failure: Roll back entire state; return HTTP 500 Internal Server Error with correlation error ID.</div>
+
+<div class="spec-card">### FR-AUTH-002: Dynamic Mode Toggling & Workspace Layout Adaptation
+- Requirement ID: FR-AUTH-002
+- Importance / Priority: High (Should-Have)
+- Primary Actor: Authenticated Super Admin
+- Trigger / Preconditions: User authenticated with `TENANT_ADMIN_ALL` permission; invokes `PUT /api/tenants/:id/mode`.
+- Inputs & Data Validation:
+  * `id`: Path parameter, mandatory, matches active `tenant_id` claim in JWT.
+  * `operating_mode`: String, mandatory, one of: `['DIRECT_FLEET', 'BROKERS_ONLY', 'HYBRID']`.
+- Execution Logic & Step-by-Step Processing:
+  1. Verify caller holds `SUPER_ADMIN` authorization and belongs to target tenant.
+  2. Mutate `operating_mode` column in `tenants` table.
+  3. Emit WebSocket notification `EVENT_TENANT_MODE_CHANGED` to all active tenant client sessions.
+  4. On client reception, re-render navigation bars, metrics strips, and directory tables:
+     a. If `DIRECT_FLEET`: Suppress 3PL commission reconciliations, hide 3PL subcontractor directories, and prioritize internal vehicle asset hubs.
+     b. If `BROKERS_ONLY`: Suppress captive vehicle maintenance logs, hide asset custody inspect modules, and surface 3PL settlement statements.
+     c. If `HYBRID`: Activate all unified split-view controls.
+- Outputs & Response Contracts:
+  * HTTP Status Code: 200 OK.
+  * Response Payload:
+    {
+      "success": true,
+      "message": "تم تحديث نمط تشغيل المنشأة بنجاح",
+      "tenant_id": "TENANT-KSA-01",
+      "new_operating_mode": "DIRECT_FLEET"
+    }
+- Negative Scenarios & Error Handling:
+  * Cross-Tenant Modification Attempt: HTTP 403 Forbidden with security audit log entry.
+  * Invalid Enum Value: HTTP 400 Bad Request:
+    { "error_code": "INVALID_OPERATING_MODE", "message": "نمط التشغيل غير معتمد" }</div>
+
+<hr />
+<h4>MOD-02: Live Operations Dashboard (Live Ops)</h4>
+<div class="spec-card">### FR-LVOPS-001: Aggregated Real-Time Operations Telemetry
+- Requirement ID: FR-LVOPS-001
+- Importance / Priority: Critical (Must-Have)
+- Primary Actor: Operations Manager / Dispatcher
+- Trigger / Preconditions: Authenticated user with `LIVE_OPS_VIEW` navigates to `/live-ops`.
+- Inputs & Data Validation:
+  * `channel_filter`: Query parameter, optional, one of: `['ALL', 'DIRECT', 'BROKER']`.
+  * `date_range`: Query parameter, optional, ISO 8601 Date string (default: current day UTC+3).
+- Execution Logic & Step-by-Step Processing:
+  1. Enforce database Row-Level Security filtered by caller's `tenant_id`.
+  2. Compute real-time aggregations from active delivery orders and driver state logs:
+     a. Total operational drops executed today.
+     b. Active drivers online vs. dispatched on route.
+     c. Fleet allocation breakdown: Captive vehicles vs. 3PL contractor couriers.
+     d. SLA compliance rate percentage: (On-Time Drops / Total Completed Drops) * 100.
+     e. Average latency of platform Webhooks.
+  3. Filter results based on `operating_mode` and `channel_filter`.
+- Outputs & Response Contracts:
+  * HTTP Status Code: 200 OK.
+  * Response Payload:
+    {
+      "tenant_id": "TENANT-KSA-01",
+      "timestamp": "2026-10-21T18:00:00Z",
+      "active_mode": "HYBRID",
+      "metrics": {
+        "total_deliveries_today": 24850,
+        "active_drivers_count": 870,
+        "direct_fleet_drivers": 480,
+        "broker_fleet_drivers": 390,
+        "sla_compliance_rate": 98.4,
+        "fleet_utilization_pct": 92.1
+      },
+      "active_channels": [
+        {
+          "channel_id": "CHN-01",
+          "name": "🚗 أسطول الشركة الخاص — قطاع شمال الرياض",
+          "channel_type": "DIRECT",
+          "active_drivers": 280,
+          "completed_orders": 6420,
+          "sla_rate": 99.1,
+          "status": "OPTIMAL"
+        },
+        {
+          "channel_id": "CHN-02",
+          "name": "🤝 سمسار 3PL: شركة ركائز اللوجستية",
+          "channel_type": "BROKER",
+          "active_drivers": 360,
+          "completed_orders": 8100,
+          "sla_rate": 97.8,
+          "status": "SURGE_ACTIVE"
+        }
+      ]
+    }
+- Negative Scenarios & Error Handling:
+  * Database Aggregation Timeout (>1500ms): Return degraded payload using cached Redis snapshot with header `X-Asateel-Cache: STALE` and HTTP 200.
+  * Tenant Suspended: HTTP 403 Forbidden with code `TENANT_INACTIVE`.</div>
+
+<hr />
+<h4>MOD-03 &amp; MOD-04: Fleet Channels, Contracts &amp; Dynamic Pricing Engine</h4>
+<div class="spec-card">### FR-CONT-001: Tiered Contract Configuration & Commission Slab Formulation
+- Requirement ID: FR-CONT-001
+- Importance / Priority: Critical (Must-Have)
+- Primary Actor: Financial Controller / Super Admin
+- Trigger / Preconditions: User with `CONTRACTS_PRICING` submits `POST /api/contracts`.
+- Inputs & Data Validation:
+  * `partner_id`: String, mandatory, valid entity ID in `delivery_partners`.
+  * `contract_type`: Enum, mandatory: `['PER_DROP', 'DEDICATED_MONTHLY', 'HYBRID_TIERED']`.
+  * `effective_start_date`: ISO 8601 Date string, mandatory.
+  * `effective_end_date`: ISO 8601 Date string, mandatory, MUST be greater than `effective_start_date`.
+  * `base_rate_sar`: Decimal (min: 0.00, max: 1000.00), mandatory.
+  * `surge_multiplier`: Decimal (min: 1.00, max: 3.00), default: 1.00.
+  * `volume_tiers`: Array of objects, optional; each item requires:
+    - `tier_min_orders`: Integer, min: 1.
+    - `tier_max_orders`: Integer, min: `tier_min_orders + 1`.
+    - `bonus_per_drop_sar`: Decimal, min: 0.00.
+- Execution Logic & Step-by-Step Processing:
+  1. Validate date ranges to prevent overlapping active contracts for the same partner entity.
+  2. Insert contract specification record into `partner_contracts` table.
+  3. Pre-compile pricing rules into cache for low-latency sheet reconciliation.
+  4. Write cryptographic entry to immutable audit ledger documenting contract terms approval.
+- Outputs & Response Contracts:
+  * HTTP Status Code: 201 Created.
+  * Response Payload:
+    {
+      "contract_id": "CNT-2026-9041",
+      "partner_id": "PRT-3PL-02",
+      "contract_type": "HYBRID_TIERED",
+      "base_rate_sar": 14.50,
+      "surge_multiplier": 1.25,
+      "volume_tiers_count": 3,
+      "status": "ACTIVE",
+      "created_at": "2026-10-21T18:10:00Z"
+    }
+- Negative Scenarios & Error Handling:
+  * Overlapping Active Contract: HTTP 409 Conflict:
+    { "error_code": "ERR_CONTRACT_OVERLAP", "message": "يوجد عقد ساري المفعول لهذا الشريك يغطي نفس النطاق الزمني" }
+  * Negative Pricing or Inverted Tiers: HTTP 400 Bad Request with validation message.</div>
+
+<hr />
+<h4>MOD-05: Multi-Source Sheet Ingestion &amp; Automated Reconciliation</h4>
+<div class="spec-card">### FR-RECON-001: Spreadsheet Ingestion, Visual Schema Mapping & Batch Reconciliation
+- Requirement ID: FR-RECON-001
+- Importance / Priority: Critical (Must-Have)
+- Primary Actor: Financial Auditor / Operations Specialist
+- Trigger / Preconditions: User with `SHEET_INGEST_RUN` submits `POST /api/reconciliation/batches`.
+- Inputs & Data Validation:
+  * `file`: Multipart/form-data upload, mandatory, accepted MIME types: `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` (.xlsx), `text/csv`, max file size: 25MB.
+  * `channel_id`: String, mandatory, foreign key to active operational channel.
+  * `sheet_date`: ISO 8601 Date string, mandatory.
+  * `column_mappings`: JSON string / object, mandatory, mapping external sheet headers to system fields:
+    - `order_id_col`: String, mandatory.
+    - `driver_id_col`: String, mandatory.
+    - `drop_timestamp_col`: String, mandatory.
+    - `delivery_fee_col`: String, optional.
+    - `penalty_col`: String, optional.
+- Execution Logic & Step-by-Step Processing:
+  1. Verify uploaded file integrity, scan for malicious macros, and parse header row.
+  2. Read row data into stream processor with maximum memory allocation of 256MB.
+  3. For every row in the file:
+     a. Validate driver identifier against the tenant's driver master table.
+     b. Verify if `order_id` has been previously ingested (deduplication check).
+     c. Cross-reference drop timestamp against the active partner contract SLA pricing rules.
+     d. Calculate system expected earnings vs. sheet reported earnings. Flag discrepancies exceeding 0.05 SAR.
+  4. Aggregate batch stats: Total rows, matched count, disputed count, total calculated SAR payout.
+  5. Commit batch header and rows to `sheet_batches` and `reconciliation_items` tables.
+- Outputs & Response Contracts:
+  * HTTP Status Code: 200 OK.
+  * Response Payload:
+    {
+      "batch_id": "BATCH-2026-8819",
+      "channel_id": "CHN-02",
+      "total_records": 4850,
+      "reconciled_valid_count": 4812,
+      "discrepancy_count": 38,
+      "total_approved_sar": 72180.00,
+      "total_disputed_sar": 551.00,
+      "status": "RECONCILED_WITH_DISCREPANCIES"
+    }
+- Negative Scenarios & Error Handling:
+  * Unmapped Mandatory Columns: HTTP 422 Unprocessable Entity:
+    { "error_code": "ERR_MISSING_COLUMNS", "message": "حقول رقم الطلب ومعرف السائق إلزامية لإتمام المطابقة" }
+  * Malformed CSV/Corrupt XLSX: HTTP 400 Bad Request:
+    { "error_code": "ERR_FILE_CORRUPTED", "message": "تعذر قراءة ملف الإكسل المدخل" }</div>
+
+<hr />
+<h4>MOD-06: Human Capital, Driver Profiles &amp; Operating Models</h4>
+<div class="spec-card">### FR-DRV-001: Driver Master Onboarding & Operating Scheme Assignment
+- Requirement ID: FR-DRV-001
+- Importance / Priority: Critical (Must-Have)
+- Primary Actor: Human Resources Officer / Yard Manager
+- Trigger / Preconditions: User with `DRIVERS_MANAGE` submits `POST /api/drivers`.
+- Inputs & Data Validation:
+  * `full_name_ar`: String, mandatory, 3 to 150 Arabic characters.
+  * `national_iqama_id`: String, mandatory, exactly 10 digits starting with 1 (Citizen) or 2 (Resident).
+  * `mobile_number`: String, mandatory, Saudi format `^\+9665[0-9]{8}$`.
+  * `nationality_code`: String, mandatory, ISO 3166-1 alpha-3 code.
+  * `operating_model`: Enum, mandatory: `['SALARY_PLUS_TARGET', 'COMMISSION_ONLY', 'HYBRID_GUARANTEED_FLOOR']`.
+  * `fixed_salary_sar`: Decimal, mandatory if model includes salary, min: 0.00.
+  * `target_orders_quota`: Integer, mandatory if model includes quota, min: 0.
+  * `tier_commission_sar`: Decimal, min: 0.00.
+  * `affiliation_type`: Enum, mandatory: `['DIRECT_SPONSORED', '3PL_BROKER_DELEGATED']`.
+  * `broker_partner_id`: String, mandatory IF `affiliation_type === '3PL_BROKER_DELEGATED'`.
+  * `iqama_expiry_date`: ISO 8601 Date string, mandatory.
+- Execution Logic & Step-by-Step Processing:
+  1. Validate 10-digit national ID / Iqama format with Luhn-equivalent mod-10 algorithm.
+  2. Check for duplicate active driver record with the same `national_iqama_id` within the tenant.
+  3. Validate that `broker_partner_id` belongs to an active 3PL broker if affiliation is delegated.
+  4. Persist driver profile into `drivers` table.
+  5. Schedule automated compliance verification check for TGA license and GOSI registration.
+- Outputs & Response Contracts:
+  * HTTP Status Code: 201 Created.
+  * Response Payload:
+    {
+      "driver_id": "DRV-1094",
+      "full_name_ar": "عبد الله محمد الشهري",
+      "national_iqama_id": "1098273645",
+      "operating_model": "SALARY_PLUS_TARGET",
+      "affiliation_type": "DIRECT_SPONSORED",
+      "compliance_status": "VALID",
+      "created_at": "2026-10-21T18:20:00Z"
+    }
+- Negative Scenarios & Error Handling:
+  * Duplicate Resident ID: HTTP 409 Conflict:
+    { "error_code": "ERR_DRIVER_EXISTS", "message": "السائق مسجل مسبقاً بنفس رقم الهوية أو الإقامة" }
+  * Expired Iqama Date at Registration: HTTP 400 Bad Request:
+    { "error_code": "ERR_EXPIRED_DOCUMENT", "message": "تاريخ انتهاء الهوية/الإقامة لا يمكن أن يكون بأثر رجعي" }</div>
+
+<hr />
+<h4>MOD-07 &amp; MOD-08: Fleet Assets &amp; 4-Angle Digital Custody Handover</h4>
+<div class="spec-card">### FR-FLT-001: Mobile Vehicle Custody Inspection with Compulsory 4-Angle Photography
+- Requirement ID: FR-FLT-001
+- Importance / Priority: Critical (Must-Have)
+- Primary Actor: Yard Inspector / Fleet Supervisor
+- Trigger / Preconditions: User with `CUSTODY_HANDOVER` initiates inspection on mobile/desktop.
+- Inputs & Data Validation:
+  * `vehicle_id`: String, mandatory, active vehicle ID.
+  * `driver_id`: String, mandatory, active driver ID.
+  * `handover_type`: Enum, mandatory: `['CHECK_OUT_DISPATCH', 'CHECK_IN_RETURN']`.
+  * `odometer_reading_km`: Integer, mandatory, MUST be greater than or equal to last recorded reading.
+  * `fuel_level_pct`: Integer, mandatory, 0 to 100.
+  * `front_photo`: Binary image file (JPEG/PNG/WebP), mandatory, min 100KB, max 10MB.
+  * `rear_photo`: Binary image file, mandatory.
+  * `right_side_photo`: Binary image file, mandatory.
+  * `left_side_photo`: Binary image file, mandatory.
+  * `digital_signature_data`: Base64 encoded vector / SVG signature string, mandatory.
+- Execution Logic & Step-by-Step Processing:
+  1. Retrieve previous odometer reading for `vehicle_id` from database; verify `odometer_reading_km >= previous_reading`.
+  2. Upload the 4 mandatory photographs to sovereign S3-compatible encrypted bucket:
+     Paths: `tenants/{tenant_id}/vehicles/{vehicle_id}/inspections/{timestamp}_{angle}.webp`.
+  3. Validate that none of the 4 photo uploads failed or returned zero bytes.
+  4. Record new custody log record in `custody_inspections` table.
+  5. Update `vehicles` table: mutate `current_assigned_driver_id`, `current_mileage`, and `custody_status`.
+  6. Dispatch WebSocket event `VEHICLE_CUSTODY_MUTATED`.
+- Outputs & Response Contracts:
+  * HTTP Status Code: 201 Created.
+  * Response Payload:
+    {
+      "inspection_id": "CUST-2026-0914",
+      "vehicle_id": "VEH-1094",
+      "driver_id": "DRV-1094",
+      "handover_type": "CHECK_OUT_DISPATCH",
+      "odometer_km": 64820,
+      "photos": {
+        "front": "https://storage.asateel.sa/inspections/front_0914.webp",
+        "rear": "https://storage.asateel.sa/inspections/rear_0914.webp",
+        "right": "https://storage.asateel.sa/inspections/right_0914.webp",
+        "left": "https://storage.asateel.sa/inspections/left_0914.webp"
+      },
+      "verified_at": "2026-10-21T18:30:00Z"
+    }
+- Negative Scenarios & Error Handling:
+  * Inverted Mileage (Tampering): HTTP 400 Bad Request:
+    { "error_code": "ERR_INVALID_ODOMETER", "message": "قراءة العداد الحالية أقل من آخر قراءة مسجلة في النظام (64800 كم)" }
+  * Missing Photo Angles: HTTP 422 Unprocessable Entity:
+    { "error_code": "ERR_INCOMPLETE_INSPECTION", "message": "يلزم التقاط كافة الصور الأربعة للمركبة لإتمام محضر العهدة" }</div>
+
+<hr />
+<h4>MOD-09: Traffic Violations &amp; Saher Deductions</h4>
+<div class="spec-card">### FR-VIOL-001: Traffic Fine Temporal Matching & Automated Payroll Deductions
+- Requirement ID: FR-VIOL-001
+- Importance / Priority: High (Should-Have)
+- Primary Actor: Compliance Officer / Financial Auditor
+- Trigger / Preconditions: Ingestion of Saher/Efaa violation records via API or CSV.
+- Inputs & Data Validation:
+  * `violation_number`: String, mandatory, unique 10 to 15 digit identifier.
+  * `plate_characters_en`: String, mandatory (e.g., `ABC-1234`).
+  * `violation_timestamp`: ISO 8601 Timestamp, mandatory.
+  * `fine_amount_sar`: Decimal, mandatory, min: 50.00.
+  * `violation_city`: String, mandatory.
+  * `violation_description`: String, mandatory.
+- Execution Logic & Step-by-Step Processing:
+  1. Identify target vehicle record in `vehicles` matching `plate_characters_en`.
+  2. Query `custody_inspections` table to identify the driver holding custody of the vehicle at the exact second of `violation_timestamp`.
+  3. If custody record matched:
+     a. Assign violation to `driver_id` as `LIABILITY_CONFIRMED`.
+     b. Insert pending deduction record in `payroll_deductions` queue for next WPS payroll cycle.
+  4. If no driver held custody (vehicle parked at yard / off-duty):
+     a. Assign violation to tenant operational overhead (`LIABILITY_COMPANY_EXPENSE`).
+  5. Commit violation record to `traffic_violations` table.
+- Outputs & Response Contracts:
+  * HTTP Status Code: 201 Created.
+  * Response Payload:
+    {
+      "violation_id": "VIO-2026-4410",
+      "violation_number": "104928172901",
+      "matched_vehicle_id": "VEH-1094",
+      "attributed_driver_id": "DRV-1094",
+      "attributed_driver_name": "عبد الله محمد الشهري",
+      "liability_status": "LIABILITY_CONFIRMED",
+      "fine_amount_sar": 300.00,
+      "scheduled_payroll_deduction": "2026-10"
+    }
+- Negative Scenarios & Error Handling:
+  * Duplicate Violation Ingestion: HTTP 409 Conflict:
+    { "error_code": "ERR_DUPLICATE_VIOLATION", "message": "المخالفة المرورية مسجلة مسبقاً بالنظام" }
+  * Vehicle Plate Unrecognized: Ingest into unassigned triage queue with status `UNRESOLVED_VEHICLE`.</div>
+
+<hr />
+<h4>MOD-10: Payroll &amp; Sovereign WPS SIF Generation</h4>
+<div class="spec-card">### FR-PAY-001: Consolidated Monthly Payroll Execution & SAMA WPS SIF Export
+- Requirement ID: FR-PAY-001
+- Importance / Priority: Critical (Must-Have)
+- Primary Actor: Financial Controller / Super Admin
+- Trigger / Preconditions: User with `PAYROLL_WPS_EXEC` initiates `POST /api/payroll/cycles/:cycle_id/export-sif`.
+- Inputs & Data Validation:
+  * `cycle_id`: String, mandatory, format: `YYYY-MM` (e.g., `2026-10`).
+  * `establishment_wps_id`: String, mandatory, 10-digit Mol ID registered with MHRSD.
+  * `bank_routing_code`: String, mandatory, 4-character BIC / SAMA bank identifier (e.g., `RIBL`, `RJHI`, `NCBK`).
+  * `payment_disbursement_date`: ISO 8601 Date string, mandatory.
+- Execution Logic & Step-by-Step Processing:
+  1. Retrieve all approved paystubs for `cycle_id` within caller's `tenant_id`.
+  2. Verify that each paystub includes mandatory banking metadata: Driver IBAN (24 characters starting with `SA`), Employee National ID/Iqama, Basic Salary, Housing Allowance, Other Earnings, Deductions.
+  3. Validate that Net Payout calculation holds strictly: `Net = Basic + Housing + Other - Deductions`.
+  4. Compute batch summary totals: Record count, Total Salary Amount (SAR).
+  5. Format Header Record (Type 1):
+     `1,ESTABLISHMENT_ID,BANK_CODE,DISBURSEMENT_DATE,TOTAL_SALARIES,RECORD_COUNT,SAR`
+  6. Format Employee Records (Type 2):
+     `2,EMPLOYEE_ID,IBAN,NET_SALARY,BASIC,HOUSING,OTHER,DEDUCTIONS,EMPLOYEE_NAME`
+  7. Construct SIF file content without UTF-8 BOM, lines terminated by `\r\n`.
+  8. Append cryptographic record to General Ledger tracking the WPS disbursement authorization.
+- Outputs & Response Contracts:
+  * HTTP Status Code: 200 OK.
+  * Response Headers:
+    - `Content-Type: text/plain; charset=utf-8`
+    - `Content-Disposition: attachment; filename="WPS_TENANT-KSA-01_202610.SIF"`
+  * Payload Sample:
+    1,7001928374,RIBL,20261028,184250.00,42,SAR
+    2,1098273645,SA4420000001098273645012,4250.00,3000.00,500.00,1050.00,300.00,Abdullah AlShehri
+    2,2088392014,SA1280000002088392014099,3900.00,3000.00,500.00,400.00,0.00,Mohammed Tariq
+- Negative Scenarios & Error Handling:
+  * Invalid Driver IBAN Detected: HTTP 422 Unprocessable Entity with list of invalid driver IBANs:
+    { "error_code": "ERR_INVALID_IBAN", "driver_id": "DRV-1094", "message": "رقم الآيبان البنكي غير متوافق مع معايير الآيبان السعودي (SA + 22 رقم)" }
+  * Negative Net Salary: HTTP 400 Bad Request; statutory wage laws prohibit negative WPS records.</div>
+
+<hr />
+<h4>MOD-11: Immutable Audit Trail &amp; General Ledger</h4>
+<div class="spec-card">### FR-LEDG-001: Append-Only SHA-256 Chained Cryptographic Ledger Entry
+- Requirement ID: FR-LEDG-001
+- Importance / Priority: Critical (Must-Have)
+- Primary Actor: System Kernel Automated Trigger / Authorized Auditor
+- Trigger / Preconditions: Triggered by any state mutation involving financial balances, contract changes, or supervisor overrides.
+- Inputs & Data Validation:
+  * `entry_type`: Enum, mandatory: `['PAYROLL_APPROVED', 'CONTRACT_MUTATED', 'VIOLATION_DEDUCTION', 'MANUAL_OVERRIDE']`.
+  * `account_debit`: String, mandatory, chart of accounts code.
+  * `account_credit`: String, mandatory, chart of accounts code.
+  * `amount_sar`: Decimal, mandatory, min: 0.00.
+  * `entity_ref`: String, mandatory, identifier of mutated entity.
+  * `performer`: String, mandatory, username / role executing transaction.
+- Execution Logic & Step-by-Step Processing:
+  1. Acquire pessimistic database lock on `ledger_entries` table for current `tenant_id`.
+  2. Query the latest inserted ledger record for this tenant to obtain `current_latest_hash`.
+     If no records exist (genesis state), initialize `prev_hash = '0000000000000000000000000000000000000000000000000000000000000000'`.
+  3. Generate unique ledger identifier: `GL-YYYY-RANDOM`.
+  4. Compute SHA-256 hash digest:
+     `sha256_hash = SHA256("${id}:${entry_type}:${amount_sar}:${prev_hash}")`.
+  5. Insert ledger record with `sha256_hash`, `prev_hash`, and current UTC timestamp.
+  6. Release lock.
+- Outputs & Response Contracts:
+  * HTTP Status Code: 201 Created.
+  * Response Payload:
+    {
+      "ledger_entry_id": "GL-2026-099125",
+      "prev_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256_hash": "7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069",
+      "immutable_verified": true,
+      "timestamp": "2026-10-21T18:45:00Z"
+    }
+- Negative Scenarios & Error Handling:
+  * Concurrency Contention: Automatic retry with exponential back-off up to 3 attempts before returning HTTP 503 Service Unavailable.
+  * Direct SQL Update Attempt (Tampering): Prevented by database triggers prohibiting `UPDATE` or `DELETE` on `ledger_entries`.</div>
+
+<hr />
+<h3>3.3 Non-Functional Requirements (NFRs - ISO/IEC 25010)</h3>
+<h4>3.3.1 Performance &amp; Latency</h4>
+<ul>
+<li><strong>API Response Times:</strong> </li>
+<li>Simple read queries (e.g., driver details, vehicle profile): $P50 &lt; 45\text{ms}$, $P95 &lt; 120\text{ms}$ under standard load.</li>
+<li>Analytical queries (e.g., live operations dashboard aggregate): $P95 &lt; 250\text{ms}$.</li>
+<li>Batch sheet reconciliation: Ingestion and processing of a 10,000-row spreadsheet MUST complete within $30.0$ seconds ($P95$).</li>
+<li><strong>Database Latency:</strong> PostgreSQL indexed query execution time MUST NOT exceed $15\text{ms}$ for 99% of queries.</li>
+<li><strong>Throughput:</strong> The backend API kernel MUST support a minimum sustained throughput of $1,500$ write Requests Per Second (RPS) and $5,000$ read RPS per cluster node.</li>
+</ul>
+<h4>3.3.2 Concurrency &amp; Scalability</h4>
+<ul>
+<li><strong>Concurrent Active Connections:</strong> The system MUST support $10,000$ concurrent active WebSocket sessions per gateway cluster without degrading telemetry push intervals beyond $1,000\text{ms}$.</li>
+<li><strong>Horizontal Scalability:</strong> Application tier microservices MUST be stateless, enabling autonomous horizontal pod autoscaling (HPA) triggered when CPU utilization exceeds 70% or memory exceeds 80% for 60 seconds.</li>
+<li><strong>Caching Layer:</strong> Redis cache hit ratio for invariant metadata (contract rates, user roles, vehicle configurations) MUST maintain $\ge 92\%$.</li>
+</ul>
+<h4>3.3.3 Reliability &amp; Availability</h4>
+<ul>
+<li><strong>Service Level Agreement (SLA):</strong> Annual operational uptime target of $99.95\%$ (excluding pre-announced scheduled maintenance windows outside peak logistics hours: 02:00–04:00 AM UTC+3).</li>
+<li><strong>Mean Time to Recover (MTTR):</strong> Unplanned service disruption MTTR MUST be less than $15$ minutes.</li>
+<li><strong>Recovery Point Objective (RPO):</strong> Maximum tolerable data loss window $RPO \le 1.0\text{ minute}$ via synchronous WAL replication.</li>
+<li><strong>Recovery Time Objective (RTO):</strong> Full database cluster failover $RTO \le 5.0\text{ minutes}$.</li>
+</ul>
+<h4>3.3.4 Security &amp; Data Protection</h4>
+<ul>
+<li><strong>Data-at-Rest Encryption:</strong> All database disk volumes, persistent object stores, and database backups MUST be encrypted using AES-256 with keys managed via Sovereign Hardware Security Modules (HSM).</li>
+<li><strong>Data-in-Transit Encryption:</strong> Enforce TLS 1.3 across all client-to-server and internal service mesh communications. Plaintext HTTP traffic MUST be rejected.</li>
+<li><strong>Session Security:</strong> JWT access tokens MUST utilize asymmetric ECDSA (ES256) signatures, with an expiration time of exactly $15\text{ minutes}$. Refresh tokens MUST use one-time cryptographic rotation and expire in $7\text{ days}$.</li>
+<li><strong>Input Sanitization &amp; Injection Defense:</strong> Mandatory parameterized SQL queries via ORM/database engine. All user HTML/text inputs MUST be sanitized against Cross-Site Scripting (XSS) and SQL Injection (SQLi) conforming to OWASP ASVS Level 3.</li>
+</ul>
+<h4>3.3.5 Maintainability &amp; Observability</h4>
+<ul>
+<li><strong>Structured Logging:</strong> All application events MUST emit structured JSON logs to <code>stdout</code> containing: <code>timestamp</code>, <code>level</code>, <code>tenant_id</code>, <code>trace_id</code>, <code>span_id</code>, <code>component</code>, <code>message</code>, and <code>error_stack</code>.</li>
+<li><strong>Distributed Tracing:</strong> Every HTTP and WebSocket interaction MUST propagate W3C Trace Context headers (<code>traceparent</code>, <code>tracestate</code>) across service boundaries.</li>
+<li><strong>Health Probes:</strong> The system MUST expose zero-dependency container probes:</li>
+<li>Liveness: <code>/health/liveness</code> (returns 200 if process is responsive).</li>
+<li>Readiness: <code>/health/readiness</code> (returns 200 only if DB and Redis connection pools are active).</li>
+</ul>
+<hr />
+<h3>3.4 Data Models &amp; Database Requirements</h3>
+<h4>3.4.1 Core Entity Relational Schemas</h4>
+<div class="diagram-card"><span class="diagram-badge">System Architecture Diagram</span><pre style="margin:4pt 0; padding:0; background:transparent!important; color:#0f172a!important;"><code>erDiagram
+    TENANTS ||--o{ USERS : "contains"
+    TENANTS ||--o{ DELIVERY_PARTNERS : "contracts_with"
+    TENANTS ||--o{ DRIVERS : "employs_or_delegates"
+    TENANTS ||--o{ VEHICLES : "owns_or_leases"
+    TENANTS ||--o{ LEDGER_ENTRIES : "records"
+
+    DELIVERY_PARTNERS ||--o{ PARTNER_CONTRACTS : "defines"
+    DELIVERY_PARTNERS ||--o{ SHEET_BATCHES : "submits"
+
+    DRIVERS ||--o{ CUSTODY_INSPECTIONS : "holds"
+    DRIVERS ||--o{ TRAFFIC_VIOLATIONS : "incurs"
+    DRIVERS ||--o{ PAYROLL_ITEMS : "receives"
+
+    VEHICLES ||--o{ CUSTODY_INSPECTIONS : "inspected_in"
+    VEHICLES ||--o{ TRAFFIC_VIOLATIONS : "identified_in"
+
+    SHEET_BATCHES ||--o{ RECONCILIATION_ITEMS : "contains"</code></pre></div>
+
+<h5>1. <code>tenants</code> (Master Tenant Isolation)</h5>
+<ul>
+<li><code>id</code>: VARCHAR(36) PRIMARY KEY (e.g., <code>TENANT-KSA-01</code>).</li>
+<li><code>company_name</code>: VARCHAR(200) NOT NULL.</li>
+<li><code>commercial_reg</code>: VARCHAR(10) UNIQUE NOT NULL.</li>
+<li><code>operating_mode</code>: VARCHAR(20) NOT NULL CHECK (<code>operating_mode</code> IN ('DIRECT_FLEET', 'BROKERS_ONLY', 'HYBRID')).</li>
+<li><code>tga_license</code>: VARCHAR(50) NULL.</li>
+<li><code>wps_establishment_id</code>: VARCHAR(20) NULL.</li>
+<li><code>is_active</code>: BOOLEAN DEFAULT TRUE NOT NULL.</li>
+<li><code>created_at</code>: TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL.</li>
+<li><em>Indexes:</em> <code>idx_tenants_cr</code> ON (<code>commercial_reg</code>).</li>
+</ul>
+<h5>2. <code>users</code> (Staff &amp; System Actors)</h5>
+<ul>
+<li><code>id</code>: VARCHAR(36) PRIMARY KEY.</li>
+<li><code>tenant_id</code>: VARCHAR(36) NOT NULL REFERENCES <code>tenants</code>(<code>id</code>) ON DELETE CASCADE.</li>
+<li><code>employee_code</code>: VARCHAR(50) NOT NULL.</li>
+<li><code>full_name</code>: VARCHAR(150) NOT NULL.</li>
+<li><code>job_title</code>: VARCHAR(100) NOT NULL.</li>
+<li><code>email</code>: VARCHAR(150) NOT NULL.</li>
+<li><code>national_id</code>: VARCHAR(10) NOT NULL.</li>
+<li><code>role</code>: VARCHAR(30) NOT NULL.</li>
+<li><code>permissions</code>: JSONB NOT NULL DEFAULT '[]'.</li>
+<li><code>password_hash</code>: VARCHAR(255) NOT NULL.</li>
+<li><code>is_active</code>: BOOLEAN DEFAULT TRUE NOT NULL.</li>
+<li><em>Indexes:</em> <code>idx_users_tenant_email</code> UNIQUE (<code>tenant_id</code>, <code>email</code>), <code>idx_users_tenant_id</code> (<code>tenant_id</code>).</li>
+</ul>
+<h5>3. <code>drivers</code> (Couriers Master)</h5>
+<ul>
+<li><code>id</code>: VARCHAR(36) PRIMARY KEY.</li>
+<li><code>tenant_id</code>: VARCHAR(36) NOT NULL REFERENCES <code>tenants</code>(<code>id</code>) ON DELETE CASCADE.</li>
+<li><code>national_iqama_id</code>: VARCHAR(10) NOT NULL.</li>
+<li><code>full_name_ar</code>: VARCHAR(150) NOT NULL.</li>
+<li><code>mobile_number</code>: VARCHAR(20) NOT NULL.</li>
+<li><code>operating_model</code>: VARCHAR(30) NOT NULL CHECK (<code>operating_model</code> IN ('SALARY_PLUS_TARGET', 'COMMISSION_ONLY', 'HYBRID_GUARANTEED_FLOOR')).</li>
+<li><code>affiliation_type</code>: VARCHAR(30) NOT NULL CHECK (<code>affiliation_type</code> IN ('DIRECT_SPONSORED', '3PL_BROKER_DELEGATED')).</li>
+<li><code>broker_partner_id</code>: VARCHAR(36) NULL REFERENCES <code>delivery_partners</code>(<code>id</code>);</li>
+<li><code>bank_iban</code>: VARCHAR(24) NOT NULL.</li>
+<li><code>iqama_expiry_date</code>: DATE NOT NULL.</li>
+<li><code>is_active</code>: BOOLEAN DEFAULT TRUE NOT NULL.</li>
+<li><em>Indexes:</em> <code>idx_drivers_tenant_iqama</code> UNIQUE (<code>tenant_id</code>, <code>national_iqama_id</code>).</li>
+</ul>
+<h5>4. <code>vehicles</code> (Fleet Inventory)</h5>
+<ul>
+<li><code>id</code>: VARCHAR(36) PRIMARY KEY.</li>
+<li><code>tenant_id</code>: VARCHAR(36) NOT NULL REFERENCES <code>tenants</code>(<code>id</code>) ON DELETE CASCADE.</li>
+<li><code>plate_digits</code>: VARCHAR(4) NOT NULL.</li>
+<li><code>plate_letters_ar</code>: VARCHAR(4) NOT NULL.</li>
+<li><code>plate_letters_en</code>: VARCHAR(4) NOT NULL.</li>
+<li><code>make</code>: VARCHAR(50) NOT NULL.</li>
+<li><code>model</code>: VARCHAR(50) NOT NULL.</li>
+<li><code>year</code>: INTEGER NOT NULL.</li>
+<li><code>current_mileage</code>: INTEGER NOT NULL DEFAULT 0.</li>
+<li><code>current_driver_id</code>: VARCHAR(36) NULL REFERENCES <code>drivers</code>(<code>id</code>).</li>
+<li><code>istemarah_expiry</code>: DATE NOT NULL.</li>
+<li><code>mvpi_valid_until</code>: DATE NOT NULL.</li>
+<li><code>status</code>: VARCHAR(20) NOT NULL DEFAULT 'ACTIVE'.</li>
+<li><em>Indexes:</em> <code>idx_vehicles_tenant_plate</code> UNIQUE (<code>tenant_id</code>, <code>plate_digits</code>, <code>plate_letters_en</code>).</li>
+</ul>
+<h5>5. <code>custody_inspections</code> (Digital Handover Logs)</h5>
+<ul>
+<li><code>id</code>: VARCHAR(36) PRIMARY KEY.</li>
+<li><code>tenant_id</code>: VARCHAR(36) NOT NULL REFERENCES <code>tenants</code>(<code>id</code>) ON DELETE CASCADE.</li>
+<li><code>vehicle_id</code>: VARCHAR(36) NOT NULL REFERENCES <code>vehicles</code>(<code>id</code>).</li>
+<li><code>driver_id</code>: VARCHAR(36) NOT NULL REFERENCES <code>drivers</code>(<code>id</code>).</li>
+<li><code>handover_type</code>: VARCHAR(20) NOT NULL CHECK (<code>handover_type</code> IN ('CHECK_OUT_DISPATCH', 'CHECK_IN_RETURN')).</li>
+<li><code>odometer_reading</code>: INTEGER NOT NULL.</li>
+<li><code>front_photo_url</code>: TEXT NOT NULL.</li>
+<li><code>rear_photo_url</code>: TEXT NOT NULL.</li>
+<li><code>right_side_photo_url</code>: TEXT NOT NULL.</li>
+<li><code>left_side_photo_url</code>: TEXT NOT NULL.</li>
+<li><code>signature_data</code>: TEXT NOT NULL.</li>
+<li><code>created_at</code>: TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL.</li>
+<li><em>Indexes:</em> <code>idx_custody_tenant_veh_date</code> (<code>tenant_id</code>, <code>vehicle_id</code>, <code>created_at</code> DESC).</li>
+</ul>
+<h5>6. <code>ledger_entries</code> (Immutable Forensic Accounting)</h5>
+<ul>
+<li><code>id</code>: VARCHAR(36) PRIMARY KEY.</li>
+<li><code>tenant_id</code>: VARCHAR(36) NOT NULL REFERENCES <code>tenants</code>(<code>id</code>) ON DELETE CASCADE.</li>
+<li><code>timestamp</code>: TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL.</li>
+<li><code>entry_type</code>: VARCHAR(50) NOT NULL.</li>
+<li><code>account_debit</code>: VARCHAR(50) NOT NULL.</li>
+<li><code>account_credit</code>: VARCHAR(50) NOT NULL.</li>
+<li><code>amount_sar</code>: NUMERIC(14, 2) NOT NULL.</li>
+<li><code>entity_ref</code>: VARCHAR(100) NOT NULL.</li>
+<li><code>performer</code>: VARCHAR(150) NOT NULL.</li>
+<li><code>prev_hash</code>: VARCHAR(64) NOT NULL.</li>
+<li><code>sha256_hash</code>: VARCHAR(64) NOT NULL.</li>
+<li><em>Indexes:</em> <code>idx_ledger_tenant_hash</code> (<code>tenant_id</code>, <code>sha256_hash</code>), <code>idx_ledger_tenant_prev</code> (<code>tenant_id</code>, <code>prev_hash</code>).</li>
+</ul>
+<h4>3.4.2 Data Retention, Privacy &amp; Archival Policies</h4>
+<ol>
+<li><strong>Financial &amp; WPS Records Retention:</strong> Conforming to Saudi General Authority of Zakat and Tax (ZATCA) and MHRSD regulations, all reconciliation sheets, approved payroll entries, and WPS SIF generation records MUST be retained in hot/warm queryable storage for a minimum of five (5) full calendar years.</li>
+<li><strong>Audit Ledger Immutability:</strong> Records in <code>ledger_entries</code> SHALL NEVER be pruned, truncated, or modified. After 5 years, records may be archived to cold write-once-read-many (WORM) storage.</li>
+<li><strong>Personal Data De-identification (PDPL Compliance):</strong> When a driver’s contractual relationship terminates, their national identity records must be retained in an encrypted state for the duration mandated by labour law disputes (2 years), after which personally identifiable information (PII) not tied to immutable financial records MUST be anonymized.</li>
+<li><strong>Soft Deletes:</strong> Tables containing operational records (<code>drivers</code>, <code>vehicles</code>, <code>delivery_partners</code>) MUST employ soft deletion patterns via <code>deleted_at TIMESTAMPTZ NULL</code> columns. Physical hard deletion is strictly prohibited across active operational tables.</li>
+</ol>
+<hr />
+<h2>4. Governance &amp; Requirements Traceability Matrix (RTM)</h2>
+<h3>4.1 Requirements Traceability Matrix</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Requirement ID</th>
+<th style="text-align: left;">Feature Title</th>
+<th style="text-align: left;">Business Objective</th>
+<th style="text-align: left;">Target Module</th>
+<th style="text-align: left;">Verification Method</th>
+<th style="text-align: left;">Automated Test ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-AUTH-001</strong></td>
+<td style="text-align: left;">Multi-Tenant Registration</td>
+<td style="text-align: left;">Secure client onboarding &amp; sovereign isolation</td>
+<td style="text-align: left;">MOD-01 Identity</td>
+<td style="text-align: left;">Integration &amp; E2E</td>
+<td style="text-align: left;"><code>TC-AUTH-REG-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AUTH-002</strong></td>
+<td style="text-align: left;">Dynamic Mode Toggling</td>
+<td style="text-align: left;">Adapt UI/logic to Direct, Broker, or Hybrid</td>
+<td style="text-align: left;">MOD-01 Identity</td>
+<td style="text-align: left;">Integration &amp; Visual Regression</td>
+<td style="text-align: left;"><code>TC-AUTH-MODE-02</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-LVOPS-001</strong></td>
+<td style="text-align: left;">Real-Time Telemetry</td>
+<td style="text-align: left;">Operational visibility &amp; dispatch SLA control</td>
+<td style="text-align: left;">MOD-02 Live Ops</td>
+<td style="text-align: left;">Load Test &amp; WebSocket Harness</td>
+<td style="text-align: left;"><code>TC-OPS-TELE-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CONT-001</strong></td>
+<td style="text-align: left;">Tiered Contracts &amp; Pricing</td>
+<td style="text-align: left;">Dynamic commission calculations &amp; surge pricing</td>
+<td style="text-align: left;">MOD-04 Contracts</td>
+<td style="text-align: left;">Unit &amp; Boundary Value Analysis</td>
+<td style="text-align: left;"><code>TC-CNT-CALC-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-RECON-001</strong></td>
+<td style="text-align: left;">Sheet Visual Mapping</td>
+<td style="text-align: left;">Multi-source delivery reconciliation</td>
+<td style="text-align: left;">MOD-05 Recon</td>
+<td style="text-align: left;">Automated Stream Parsing Test</td>
+<td style="text-align: left;"><code>TC-RCN-PARS-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-DRV-001</strong></td>
+<td style="text-align: left;">Driver Onboarding</td>
+<td style="text-align: left;">Human capital governance &amp; TGA compliance</td>
+<td style="text-align: left;">MOD-06 HR</td>
+<td style="text-align: left;">Integration &amp; Validation Suite</td>
+<td style="text-align: left;"><code>TC-DRV-ONBD-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-FLT-001</strong></td>
+<td style="text-align: left;">4-Angle Digital Custody</td>
+<td style="text-align: left;">Asset protection, mileage tracking &amp; proof</td>
+<td style="text-align: left;">MOD-08 Custody</td>
+<td style="text-align: left;">E2E Mobile Browser Emulation</td>
+<td style="text-align: left;"><code>TC-CUST-INSP-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-VIOL-001</strong></td>
+<td style="text-align: left;">Traffic Violations Engine</td>
+<td style="text-align: left;">Automated fine matching &amp; payroll recovery</td>
+<td style="text-align: left;">MOD-09 Violations</td>
+<td style="text-align: left;">Temporal Interval Match Test</td>
+<td style="text-align: left;"><code>TC-VIO-TEMPR-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-001</strong></td>
+<td style="text-align: left;">WPS SIF Generation</td>
+<td style="text-align: left;">Regulatory compliance with SAMA/MHRSD</td>
+<td style="text-align: left;">MOD-10 Payroll</td>
+<td style="text-align: left;">SIF Flat-File Structural Parser</td>
+<td style="text-align: left;"><code>TC-PAY-SIF-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-LEDG-001</strong></td>
+<td style="text-align: left;">Cryptographic Ledger</td>
+<td style="text-align: left;">Forensic auditability &amp; non-repudiation</td>
+<td style="text-align: left;">MOD-11 Ledger</td>
+<td style="text-align: left;">Cryptographic Chain Verification</td>
+<td style="text-align: left;"><code>TC-LEDG-HASH-01</code></td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Change Control Procedure</h3>
+<p>Any modification, addition, or retirement of requirements defined within this specification MUST adhere to the following formal procedure:<br />
+1. <strong>Change Request (CR) Formulation:</strong> The stakeholder initiates a formal CR identifying: Requirement ID affected, business rationale, technical impact assessment, and regulatory review notes.<br />
+2. <strong>Architectural Review:</strong> The Principal Solutions Architect and Engineering Lead assess impact on database schemas, RLS boundaries, and backward compatibility.<br />
+3. <strong>Security &amp; Regulatory Review:</strong> The Compliance Officer reviews adjustments against TGA, ZATCA, and MHRSD statutory mandates.<br />
+4. <strong>Approval &amp; Versioning:</strong> Upon unanimous approval, this document increments in version according to Semantic Versioning:<br />
+   - Patch (<code>v1.0.x</code>): Textual clarifications and non-breaking validation schema tightenings.<br />
+   - Minor (<code>v1.x.0</code>): Additive functional modules or new regulatory export formats.<br />
+   - Major (<code>vx.0.0</code>): Fundamental architectural paradigm shifts or breaking data schema updates.<br />
+5. <strong>Engineering Baseline Re-alignment:</strong> Automated tests corresponding to updated requirement IDs are created or modified in the CI/CD pipeline prior to production release.</p>
+<hr />
+<p><strong>[END OF ASATEEL-SRS-2026-V1.0 DOCUMENT]</strong></p>
+</body>
+</html>

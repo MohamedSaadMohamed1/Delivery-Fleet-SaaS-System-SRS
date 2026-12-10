@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نظام أساطيل - وثيقة مواصفات متطلبات البرمجيات (SRS)</title>
+<style>
+
+@page {
+    size: A4 portrait;
+    margin: 18mm 15mm 18mm 15mm;
+    @bottom-center {
+        content: counter(page);
+        font-size: 8pt;
+        color: #64748b;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+
+body {
+    font-size: 9.5pt;
+    line-height: 1.6;
+    color: #1e293b;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-size: 22pt;
+    font-weight: 800;
+    color: #0f172a;
+    border-bottom: 3px solid #0284c7;
+    padding-bottom: 6pt;
+    margin-top: 0;
+    margin-bottom: 12pt;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+h2 {
+    font-size: 15pt;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 1.5px solid #cbd5e1;
+    padding-bottom: 4pt;
+    margin-top: 20pt;
+    margin-bottom: 10pt;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+h3 {
+    font-size: 12pt;
+    font-weight: 700;
+    color: #0369a1;
+    margin-top: 14pt;
+    margin-bottom: 6pt;
+    page-break-after: avoid;
+    break-after: avoid;
+}
+
+h4 {
+    font-size: 10pt;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 10pt;
+    margin-bottom: 4pt;
+}
+
+p, ul, ol {
+    margin-top: 4pt;
+    margin-bottom: 8pt;
+}
+
+li {
+    margin-bottom: 3pt;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14pt 0;
+    font-size: 8.5pt;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+th {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    font-weight: 700;
+    padding: 7pt 9pt;
+    border: 1px solid #0f172a;
+}
+
+td {
+    padding: 6pt 9pt;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background-color: #f8fafc !important;
+}
+
+code {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8.5pt;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    padding: 1.5pt 4pt;
+    border-radius: 3pt;
+    border: 1px solid #e2e8f0;
+}
+
+pre {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+    padding: 10pt 12pt;
+    border-radius: 6pt;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8pt;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-all;
+    margin: 10pt 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+pre code {
+    background-color: transparent !important;
+    color: inherit !important;
+    padding: 0 !important;
+    border: none !important;
+    font-size: inherit !important;
+}
+
+/* Styled Spec Blocks */
+.spec-card {
+    background-color: #f8fafc !important;
+    border: 1px solid #cbd5e1;
+    border-radius: 6pt;
+    padding: 10pt 12pt;
+    margin: 12pt 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8.2pt;
+    line-height: 1.45;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #0f172a;
+}
+
+.diagram-card {
+    background-color: #f8fafc !important;
+    border: 1px solid #94a3b8;
+    border-radius: 6pt;
+    padding: 10pt 12pt;
+    margin: 12pt 0;
+    font-family: 'Consolas', monospace;
+    font-size: 8pt;
+    line-height: 1.4;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.diagram-badge {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2pt 6pt;
+    border-radius: 3pt;
+    margin-bottom: 6pt;
+    text-transform: uppercase;
+}
+
+.header-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important;
+    color: #ffffff;
+    padding: 18pt 20pt;
+    border-radius: 8pt;
+    margin-bottom: 22pt;
+    border-left: 6px solid #0284c7;
+    page-break-inside: avoid;
+    break-inside: avoid;
+}
+
+.header-banner.rtl {
+    border-left: none;
+    border-right: 6px solid #0284c7;
+}
+
+.header-banner h1 {
+    color: #ffffff !important;
+    border-bottom: none !important;
+    margin-bottom: 6pt !important;
+    font-size: 20pt !important;
+}
+
+.header-banner p {
+    color: #94a3b8;
+    margin: 2pt 0;
+    font-size: 9pt;
+}
+
+.meta-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6pt;
+    margin-top: 10pt;
+}
+
+.meta-tag {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #38bdf8;
+    padding: 2pt 8pt;
+    border-radius: 4pt;
+    font-size: 8pt;
+    font-weight: 600;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    margin: 18pt 0;
+}
+
+
+body {
+    font-family: 'Segoe UI', 'Tahoma', 'Arial', sans-serif;
+    direction: rtl;
+    text-align: right;
+}
+th {
+    text-align: right;
+}
+.spec-card {
+    border-right: 5px solid #0284c7;
+}
+
+</style>
+</head>
+<body>
+<h1>وثيقة مواصفات متطلبات البرمجيات (SRS)</h1>
+<h2>نظام أساطيل لإدارة وتشغيل الأساطيل وسماسرة التوصيل (Asateel ERP)</h2>
+<h3>منصة سحابية متعددة المستأجرين للعمليات اللوجستية، إدارة سماسرة 3PL، والامتثال السيادي</h3>
+<hr />
+<p><strong>معرّف الوثيقة:</strong> ASATEEL-SRS-2026-AR-V1.0<br />
+<strong>المعايير المعتمدة:</strong> IEEE Std 830-1998 و ISO/IEC/IEEE 29148:2018<br />
+<strong>حالة الوثيقة:</strong> خط الأساس الهندسي المعتمد للإنتاج (Approved Engineering Baseline)<br />
+<strong>التصنيف الأمني:</strong> سري للمنشأة / مقيد سيادياً (Enterprise Confidential / Sovereign Restricted)  </p>
+<hr />
+<h2>1. المقدمة (Introduction)</h2>
+<h3>1.1 الغرض والجمهور المستهدف (Purpose &amp; Target Audience)</h3>
+<p>تحدد هذه الوثيقة مواصفات متطلبات البرمجيات الكاملة، الدقيقة، والملزمة هندسياً لمنصة <strong>أساطيل (Asateel ERP)</strong>. تهدف الوثيقة إلى توفير عقد عمل رسمي غير غامض بين جميع أصحاب المصلحة، والفرق الهندسية، وفرق ضمان الجودة، والجهات التنظيمية والرقابية الحكومية.</p>
+<p>تخاطب الوثيقة الفئات التالية:<br />
+- <strong>مهندسو الواجهات الخلفية (Backend Engineers):</strong> عقد ملزم لتصميم واجهات برمجة التطبيقات (APIs)، حدود المعاملات البنكية والمالية، قواعد استقرار العمليات المتكررة (Idempotency)، وتطبيق عزل المستأجرين على مستوى الصفوف (Row-Level Security - RLS).<br />
+- <strong>مهندسو الواجهات الأمامية (Frontend Engineers):</strong> مواصفات دقيقة لسلوك الواجهات، نقاط التجاوب، التحقق اللحظي من المدخلات، دعم اللغة العربية والاتجاه من اليمين إلى اليسار (RTL)، وتكيف مساحات العمل حسب نمط التشغيل.<br />
+- <strong>مهندسو الجودة والاختبار (QA Engineers):</strong> معايير قبول الميزات، سيناريوهات الفشل الشاملة، الحالات الحدية (Edge Cases)، وتصميم حالات الاختبار المؤتمتة المرتبطة بمصفوفة تتبع المتطلبات (RTM).<br />
+- <strong>مهندسو البنية التحتية والاعتمادية (DevOps &amp; SRE):</strong> الطوبولوجيا السحابية، أهداف الأداء ومعدلات التحمل، مراقبة الصحة المؤتمتة، وسياسات استمرارية الأعمال والتعافي من الكوارث.<br />
+- <strong>الجهات التنظيمية والعملاء المؤسسيون:</strong> إثبات الامتثال الصارم للأنظمة السعودية: نظام حماية الأجور (WPS)، لوائح الهيئة العامة للنقل (TGA)، منظومة الفوترة الإلكترونية (ZATCA)، ونظام حماية البيانات الشخصية (PDPL).</p>
+<h3>1.2 نطاق النظام (System Scope)</h3>
+<p><strong>نظام أساطيل (Asateel ERP)</strong> هو نظام متقدم لتخطيط الموارد اللوجستية (Vertical SaaS / ERP) مخصص لشركات التوصيل للميل الأخير، مشغلي الأساطيل، والمقاولين اللوجستيين في المملكة العربية السعودية ودول مجلس التعاون الخليجي.</p>
+<h4>الميزات والقدرات التي تقع داخل النطاق (In-Scope):</h4>
+<ol>
+<li><strong>تعدد المستأجرين والعزل السيادي (Multi-Tenancy &amp; RLS):</strong> عزل برمجي ومنطقي صارم على مستوى قاعدة البيانات المشتركة لضمان سرية واستقلالية بيانات كل شركة مع هوية بصرية مخصصة.</li>
+<li><strong>المعمارية ثلاثية الأنماط (Tri-Modal Fleet Architecture):</strong> دعم أصيل ومباشر لثلاثة نماذج تشغيلية يتم تحديدها لكل مستأجر:</li>
+<li><code>DIRECT_FLEET</code>: إدارة الأسطول الخاص التابع للشركة بالكامل (سائقون على الكفالة + مركبات مملوكة) بدون سماسرة.</li>
+<li><code>BROKERS_ONLY</code>: إدارة التشغيل القائم بنسبة 100% عبر مقاولي وسماسرة توريد الأساطيل (3PL Brokers).</li>
+<li><code>HYBRID</code>: تشغيل هجين يدمج الأسطول المباشر مع سماسرة 3PL في شاشة واحدة وتقارير موحدة.</li>
+<li><strong>استيعاب ومطابقة شيتات الإنجاز اليومية:</strong> رفع ومعالجة شيتات التشغيل الصادرة من منصات التوصيل المركزية (مثل: هنقرستيشن، أمازون DSP، جاهز، تويو، نون، وكيتا)، ومطابقتها بصرياً ومحاسبياً وكشف الفروقات المالية آلياً.</li>
+<li><strong>إدارة الكوادر البشرية ومسيرات رواتب حماية الأجور (WPS):</strong> إدارة ملفات السائقين، نماذج الأجور (راتب ثابت، عمولة بالقطعة، أو نمط هجين)، وتوليد ملف مسير الرواتب المعتمد من البنك المركزي ووزارة الموارد البشرية (<code>.SIF v4.2</code>).</li>
+<li><strong>إدارة أصول المركبات والعهدة الميدانية الرقمية:</strong> سجل المركبات، الفحص الدوري، التراخيص، وإدارة تسليم واستلام العهدة الميدانية بالصور الأربعة الإلزامية والتوقيع الإلكتروني.</li>
+<li><strong>مطابقة ومعالجة المخالفات المرورية (ساهر / إيفاء):</strong> استيراد المخالفات وربطها زمنياً بالثانية بمحاضر حيازة المركبة لتحديد المسؤولية واقتطاع قيمتها آلياً من مستحقات السائق.</li>
+<li><strong>سجل القيود المحاسبية التشفيري (SHA-256 Ledger):</strong> دفتر أستاذ عام غير قابل للتعديل يستخدم التجزئة التشفيرية المترابطة (Hash Chaining) لضمان عدم التلاعب الجنائي بالعمليات المالية والرقابية.</li>
+<li><strong>التحكم الدقيق بالصلاحيات (RBAC Matrix):</strong> مصفوفة صلاحيات تفصيلية مبنية على الأدوار الوظيفية.</li>
+</ol>
+<h4>الحدود الخارجة عن النطاق (Out-of-Scope):</h4>
+<ul>
+<li>البرمجيات الثابتة (Firmware) الداخلية لأجهزة التتبع الحركي (CAN-bus microcontrollers).</li>
+<li>تطبيقات المستهلك النهائي لطلب الطعام والسلع (يقتصر النظام على عمليات التوزيع والإسناد والتشغيل اللوجستي الداخلي).</li>
+<li>الخدمات المصرفية الإيداعية المباشرة (يقوم النظام بتصدير ملفات الصرف البنكية المعتمدة دون حيازة الأموال كبنك).</li>
+</ul>
+<h3>1.3 المصطلحات والتعريفات (Definitions, Acronyms, and Abbreviations)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">المصطلح / الاختصار</th>
+<th style="text-align: left;">التعريف والسياق الفني</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>3PL</strong></td>
+<td style="text-align: left;">الطرف اللوجستي الثالث (Third-Party Logistics)؛ شركات ومؤسسات السماسرة الموردة للسائقين والمركبات.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>RLS</strong></td>
+<td style="text-align: left;">الأمان على مستوى الصفوف (Row-Level Security)؛ ميزة بقاعدة البيانات لعزل بيانات كل مستأجر تلقائياً.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>WPS</strong></td>
+<td style="text-align: left;">نظام حماية الأجور (Wage Protection System) المعتمد من وزارة الموارد البشرية والتنمية الاجتماعية السعودية.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>SIF</strong></td>
+<td style="text-align: left;">ملف معلومات الرواتب (Salary Information File v4.2)؛ الملف القياسي المشفر لصرف الرواتب عبر البنوك.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>TGA</strong></td>
+<td style="text-align: left;">الهيئة العامة للنقل في المملكة العربية السعودية.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>ZATCA</strong></td>
+<td style="text-align: left;">هيئة الزكاة والضريبة والجمارك (منظومة الفوترة الإلكترونية - فاتورة المرحلة الثانية).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>إيفاء (Efaa)</strong></td>
+<td style="text-align: left;">المنصة الوطنية للمخالفات المرورية والحكومية.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>محضر العهدة (Custody Log)</strong></td>
+<td style="text-align: left;">التوثيق الرقمي لعملية تسليم أو استلام المركبة متضمناً قراءة العداد و4 صور حية وتوقيع السائق.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>سلسلة التجزئة (Hash Chain)</strong></td>
+<td style="text-align: left;">تقنية تشفيرية تربط كل قيد محاسبي بـ SHA-256 للقيد السابق لضمان استحالة التعديل الرجعي.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>مفتاح منع التكرار (Idempotency Key)</strong></td>
+<td style="text-align: left;">معرّف فريد يُرسل في ترويسة الطلب لضمان عدم تكرار الخصم أو المعاملة عند إعادة الإرسال.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>المطابق البصري (Visual Mapper)</strong></td>
+<td style="text-align: left;">واجهة تفاعلية لسحب وإسقاط أعمدة الشيتات غير الموحدة وربطها بحقول النظام المعتمدة.</td>
+</tr>
+</tbody>
+</table>
+<h3>1.4 المراجع والامتثال للمعايير الدولية والمحلية</h3>
+<ol>
+<li><strong>IEEE Std 830-1998 &amp; ISO/IEC/IEEE 29148:2018:</strong> الممارسات القياسية العالمية الموصى بها لهندسة مواصفات متطلبات البرمجيات.</li>
+<li><strong>ISO/IEC 25010:2011:</strong> النموذج المعياري لجودة وهندسة البرمجيات والأنظمة.</li>
+<li><strong>نظام حماية البيانات الشخصية السعودي (PDPL):</strong> الصادر بالمرسوم الملكي رقم (م/19).</li>
+<li><strong>المواصفة الفنية للبنك المركزي السعودي (SAMA) ووزارة الموارد البشرية لملفات WPS SIF v4.2.</strong></li>
+<li><strong>معايير هيئة الزكاة والضريبة والجمارك (ZATCA) للفوترة الإلكترونية للمرحلة الثانية.</strong></li>
+<li><strong>معايير أمان تطبيقات الويب (OWASP Top 10 Enterprise Controls).</strong></li>
+</ol>
+<hr />
+<h2>2. الوصف العام (Overall Description)</h2>
+<h3>2.1 منظور المنتج وسياق النظام (Product Perspective &amp; System Context)</h3>
+<div class="diagram-card"><span class="diagram-badge">مخطط هيكلي ومعماري (Architecture Diagram)</span><pre style="margin:4pt 0; padding:0; background:transparent!important; color:#0f172a!important;"><code>flowchart TB
+    subgraph External_Regulators [المنظومة الحكومية والتنظيمية]
+        TGA[الهيئة العامة للنقل - وصل / شموس]
+        MHRSD[وزارة الموارد البشرية - نظام حماية الأجور WPS]
+        EFAA[منصة إيفاء / ساهر للمخالفات]
+        ZATCA[منصة فاتورة - الزكاة والضريبة والجمارك]
+    end
+
+    subgraph External_Channels [قنوات التشغيل ومصادر الشيتات]
+        CHANNELS[تطبيقات التوصيل والشركاء\nهنقرستيشن / أمازون / جاهز / نون]
+    end
+
+    subgraph Asateel_Core [منصة أساطيل ERP - النطاق السحابي السيادي]
+        GATEWAY[بوابة التوجيه والحماية - Next.js 15 Edge Router]
+        API_KERNEL[نواة المعالجة المركزية - NestJS 11 Engine]
+
+        subgraph Core_Engines [محركات المعالجة المتخصصة]
+            TENANT_MGR[محرك عزل المستأجرين والأنماط الثلاثة RLS]
+            RECON_MGR[محرك مطابقة واستيعاب الشيتات اليومية]
+            PAYROLL_MGR[محرك احتساب الرواتب وملفات SIF v4.2]
+            ASSET_MGR[محرك الأسطول والعهدة الرقمية بالصور الأربعة]
+            LEDGER_MGR[سجل القيود التشفيري غير القابل للتعديل SHA-256]
+        end
+
+        subgraph Data_Tier [طبقة التخزين الآمن]
+            POSTGRES[(قاعدة البيانات الموزعة مع RLS\nPostgreSQL 16 Enterprise)]
+            STORAGE[(المخزن السحابي المشفر للصور والوثائق\nAES-256 Object Storage)]
+        end
+    end
+
+    CHANNELS -->|شيتات الإنجاز اليومية / Excel / CSV| GATEWAY
+    GATEWAY --> API_KERNEL
+    API_KERNEL --> TENANT_MGR
+    TENANT_MGR --> RECON_MGR
+    TENANT_MGR --> PAYROLL_MGR
+    TENANT_MGR --> ASSET_MGR
+    TENANT_MGR --> LEDGER_MGR
+
+    Core_Engines -->|استعلامات محددة بالمنشأة| POSTGRES
+    ASSET_MGR -->|صور العهدة الأربعة المشفرة| STORAGE
+
+    PAYROLL_MGR -->|تصدير ملفات SIF v4.2| MHRSD
+    ASSET_MGR -->|مزامنة تراخيص المركبات والسائقين| TGA
+    LEDGER_MGR -->|الفوترة الإلكترونية XML| ZATCA
+    ASSET_MGR -->|استيراد المخالفات آلياً| EFAA</code></pre></div>
+
+<h3>2.2 نظرة عامة على الوحدات الـ 11 (Core Modules Overview)</h3>
+<ol>
+<li><strong>MOD-01 (إدارة المنشآت والهوية المتعددة):</strong> إدارة تسجيل الشركات، عزل المستأجرين (RLS)، وضبط نمط التشغيل (<code>DIRECT_FLEET</code>, <code>BROKERS_ONLY</code>, <code>HYBRID</code>).</li>
+<li><strong>MOD-02 (شاشة المؤشرات الميدانية الحية - Live Ops):</strong> رصد معدلات الإنجاز اللحظي، توزيع السائقين بين الأسطول الخاص وسماسرة 3PL، ونبض اتصالات الـ Webhooks.</li>
+<li><strong>MOD-03 (دليل قنوات الأسطول وسماسرة 3PL):</strong> فهرسة القطاعات الداخلية للشركة وشركات السماسرة الخارجية المعتمدة ومفاتيح الربط التقني.</li>
+<li><strong>MOD-04 (تكوين العقود والتسعير الديناميكي):</strong> إعداد بنود اتفاقيات مستوى الخدمة (SLA)، شرائح العمولات، وبدلات ساعات الذروة والحوافز.</li>
+<li><strong>MOD-05 (استيعاب ومطابقة الشيتات التشغيلية):</strong> رفع ملفات Excel و CSV، الربط البصري للأعمدة، واكتشاف الفروقات المالية بدقة.</li>
+<li><strong>MOD-06 (شؤون السائقين ونماذج التشغيل):</strong> إدارة بيانات السائقين، رخص القيادة، الإقامات، ونماذج الاحتساب المالي.</li>
+<li><strong>MOD-07 (سجل المركبات والصيانة):</strong> تتبع أصول الأسطول، الفحص الفني الدوري (MVPI)، التأمين، وأوامر الصيانة.</li>
+<li><strong>MOD-08 (الفحص الميداني والعهدة الرقمية):</strong> توثيق استلام وتسليم المركبات بالصور الأربعة الإلزامية، قراءة العداد، والتوقيع الرقمي.</li>
+<li><strong>MOD-09 (المخالفات المرورية واقتطاعات ساهر):</strong> مطابقة المخالفات الحكومية بالثانية استناداً لمحاضر العهدة وجدولة خصمها.</li>
+<li><strong>MOD-10 (مسيرات الرواتب وملفات حماية الأجور WPS):</strong> تجميع مستحقات السائقين والسماسرة وتصدير ملفات <code>.SIF</code> الرسمية المعتمدة بنكياً.</li>
+<li><strong>MOD-11 (سجل القيود المحاسبية التشفيري SHA-256):</strong> دفتر القيود اليومية المحمي بسلسلة تشفيرية لمنع التلاعب المالي وتوفير التدقيق الجنائي.</li>
+</ol>
+<h3>2.3 فئات المستخدمين ومصفوفة الصلاحيات (RBAC Matrix)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">كود الصلاحية البرمجي</th>
+<th style="text-align: left;">وصف الصلاحية</th>
+<th style="text-align: center;">مدير النظام (Super Admin)</th>
+<th style="text-align: center;">مدير العمليات (Ops Manager)</th>
+<th style="text-align: center;">المدقق المالي (Fin Auditor)</th>
+<th style="text-align: center;">مشرف الساحة (Yard Inspector)</th>
+<th style="text-align: center;">مسؤول الامتثال (Compliance)</th>
+<th style="text-align: center;">مدير سمسار 3PL (Broker Admin)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>TENANT_ADMIN_ALL</code></td>
+<td style="text-align: left;">إدارة المنشأة، ضبط الفروع، وإعدادات نمط التشغيل</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LIVE_OPS_VIEW</code></td>
+<td style="text-align: left;">متابعة العمليات اللوجستية والمؤشرات الحية</td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;"><strong>قراءة (مقيدة)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PARTNERS_MANAGE</code></td>
+<td style="text-align: left;">إنشاء وتعديل قطاعات الأسطول وعقود سماسرة 3PL</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CONTRACTS_PRICING</code></td>
+<td style="text-align: left;">ضبط لوائح التسعير وشرائح العمولات ومحرك المطابقة</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SHEET_INGEST_RUN</code></td>
+<td style="text-align: left;">رفع شيتات المنصات، تشغيل المطابقة واعتماد الفروقات</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>DRIVERS_MANAGE</code></td>
+<td style="text-align: left;">تسجيل السائقين، تعديل نماذج الأجور، ومتابعة الإقامات</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;"><strong>قراءة/كتابة (مقيدة)</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>VEHICLES_MANAGE</code></td>
+<td style="text-align: left;">إدارة سجل المركبات، الفحص الدوري، وتراخيص التشغيل</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>CUSTODY_HANDOVER</code></td>
+<td style="text-align: left;">فحص العهدة، رفع الصور الأربعة، وتوثيق استلام المركبات</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>VIOLATIONS_POST</code></td>
+<td style="text-align: left;">استيراد مخالفات ساهر وإيفاء والبت في مسؤولية السائق</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>PAYROLL_WPS_EXEC</code></td>
+<td style="text-align: left;">اعتماد مسيرات الأجور وتوليد ملفات WPS SIF الرسمية</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;">-</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>LEDGER_AUDIT_VIEW</code></td>
+<td style="text-align: left;">فحص سجل القيود المحاسبية والتحقق من سلسلة SHA-256</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>قراءة</strong></td>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><strong>قراءة/كتابة</strong></td>
+<td style="text-align: center;">-</td>
+</tr>
+</tbody>
+</table>
+<p><em>(ملاحظة: "مقيدة" تعني قصر وصول المستخدم حصرياً على سجلات السائقين أو العمليات التابعة للمنشأة أو لشركة السمسار الخاصة به فقط وفق RLS).</em></p>
+<h3>2.4 بيئة التشغيل ومتطلبات البنية التحتية</h3>
+<ul>
+<li><strong>المتصفحات المدعومة:</strong> Google Chrome (v110+)، Safari (v16.4+)، Firefox (v115+)، Edge (v110+) مع دعم إلزامي لواجهات الخط العربي المعتمد (خط Cairo).</li>
+<li><strong>أجهزة الفحص الميداني المحمولة:</strong> متصفحات الهواتف الذكية (iOS Safari و Android Chrome) مع صلاحية الوصول إلى الكاميرا الخلفية لالتقاط صور العهدة.</li>
+<li><strong>الخوادم ونظام التشغيل:</strong> بيئة حاويات سحابية تعمل على Linux (Ubuntu 22.04 LTS / RHEL 9) متوافقة مع معمارية x86_64 و ARM64.</li>
+<li><strong>قواعد البيانات:</strong> PostgreSQL 16 Enterprise تدعم ميزة Row-Level Security، مع تفعيل مجمع الاتصالات PgBouncer.</li>
+<li><strong>طبقة الذاكرة والرسائل المؤقتة:</strong> خادم Redis 7.2+ مع تفعيل التجميع (Cluster Mode) لإدارة الجلسات ومعدلات الطلب (Rate-Limiting).</li>
+</ul>
+<h3>2.5 قيود التصميم والتنفيذ الملزمة</h3>
+<ol>
+<li><strong>السيادة وإقامة البيانات (PDPL):</strong> يُلزم النظام بحفظ وتخزين ومعالجة كافة قواعد البيانات، وسجلات الهوية الوطنية، وصور وثائق السائقين داخل مراكز بيانات تقع جغرافياً داخل حدود المملكة العربية السعودية.</li>
+<li><strong>معيار ملف حماية الأجور (WPS SIF):</strong> يجب أن يلتزم ملف الرواتب المصدّر بالهيكل النصي القياسي للبنك المركزي السعودي (SAMA v4.2) بدون إضافة محارف تعريف الترتيب (BOM)، بترميز UTF-8 وفواصل أسطر <code>\r\n</code>.</li>
+<li><strong>عدم القابلية للتعديل الجنائي (Tamper-Evidence):</strong> كل قيد في دفتر الأستاذ العام يُلزم بحساب تجزئة تشفيرية تتضمن معرّف القيد، القيمة المالية، وتجزئة القيد السابق (<code>SHA256(id:type:amount:prev_hash)</code>). أي تعديل رجعي يُبطل السلسلة فوراً.</li>
+<li><strong>منع المعاملات المزدوجة (Idempotency):</strong> يُلزم كل استدعاء يغير حالة مالية بإرسال ترويسة <code>Idempotency-Key</code> (UUIDv4) لمنع ازدواجية الصرف أو تكرار الخصم.</li>
+</ol>
+<hr />
+<h2>3. متطلبات النظام المحددة (Specific System Requirements)</h2>
+<h3>3.1 متطلبات الواجهات الخارجية (External Interface Requirements)</h3>
+<h4>3.1.1 واجهات المستخدم (User Interfaces)</h4>
+<ul>
+<li>اتجاه الواجهة الأساسي هو من اليمين إلى اليسار (RTL) مع إمكانية التبديل إلى (LTR) فورياً.</li>
+<li>التجاوب التام عبر نقاط العرض القياسية: الجوال (&lt;640px)، الأجهزة اللوحية (640px–1024px)، الشاشات المكتبية (&gt;1024px).</li>
+<li>نظام الألوان ودلالات الحالات: النجاح والاعتماد (<code>#10B981</code>)، التنبيه والمراجعة (<code>#F59E0B</code>)، المخاطر والرفض (<code>#EF4444</code>)، ألوان المنظومة الرسمية الكحلية والزرقاء (<code>#0F172A</code> و <code>#0284C7</code>).</li>
+</ul>
+<h4>3.1.2 واجهات العتاد والأجهزة الطرفية</h4>
+<ul>
+<li>التكامل التلقائي مع كاميرا الهاتف المحمول عبر معيار HTML5 <code>MediaDevices.getUserMedia()</code> لالتقاط صور الفحص الأربعة دون الحاجة لتطبيق أصيل (Native App).</li>
+<li>دعم قارئات الباركود المحمولة التي تحاكي لوحة المفاتيح (HID Emulation) لقراءة أرقام الشاسيه (VIN) وأرقام الهويات في خانات البحث السريع.</li>
+</ul>
+<h4>3.1.3 واجهات البرمجيات والأنظمة الخارجية</h4>
+<ul>
+<li><strong>بنوك نظام حماية الأجور (WPS):</strong> تصدير واستيراد ملفات <code>.SIF</code> النصية المعتمدة لبنوك المملكة (الراجحي، الأهلي، الرياض، الإنماء، وغيرها).</li>
+<li><strong>منصة وصل (TGA Wasl):</strong> واجهات تكامل برمجية لإرسال بيانات تسجيل السائقين وبطاقات التشغيل وتراخيص النقل.</li>
+<li><strong>منصة إيفاء / المخالفات المرورية:</strong> واجهة استيعاب بيانات المخالفات متضمنة رقم المخالفة، اللوحة، التاريخ والوقت بالثانية، والمبلغ بالريال.</li>
+</ul>
+<h4>3.1.4 واجهات الاتصال والبروتوكولات</h4>
+<ul>
+<li>استخدام حصري لبروتوكول HTTPS المشفر بـ TLS 1.3 لجميع الاتصالات الشبكية.</li>
+<li>استخدام قنوات WebSockets الآمنة (<code>wss://</code>) لنقل تحديثات المؤشرات التشغيلية الحية والنبض اللحظي.</li>
+<li>إرسال إشعارات Webhooks للأنظمة الخارجية مع ترويسة توقيع تشفيري <code>X-Asateel-Signature-256</code> لضمان أصل الرسالة.</li>
+</ul>
+<hr />
+<h3>3.2 المتطلبات الوظيفية المفصلة (Detailed Functional Requirements)</h3>
+<h4>الوحدة الأولى (MOD-01): إدارة المنشآت والهوية المتعددة (Multi-Tenant &amp; Identity Engine)</h4>
+<div class="spec-card">### FR-AUTH-001: تسجيل المنشأة الجديدة وتحديد نمط التشغيل المؤسسي
+- معرف المتطلب: FR-AUTH-001
+- الأهمية / الأولوية: حرجة للغاية (Must-Have)
+- الفاعل الرئيسي: مسؤول المنشأة عند التسجيل
+- الشروط المسبقة: مستخدم غير مصادق عليه يفتح صفحة التسجيل `/register`.
+- المدخلات والتحقق من صحتها:
+  * `company_name`: نص إلزامي، من 3 إلى 150 حرفاً.
+  * `commercial_reg`: نص إلزامي، 10 أرقام بالضبط (تعبير نمطي: `^[0-9]{10}$`).
+  * `operating_mode`: خيار إلزامي من: `['DIRECT_FLEET', 'BROKERS_ONLY', 'HYBRID']`.
+  * `admin_name`: نص إلزامي، من 3 إلى 100 حرف.
+  * `admin_email`: نص إلزامي، بريد إلكتروني صحيح وفق RFC 5322.
+  * `admin_phone`: نص إلزامي، رقم جوال سعودي (تعبير نمطي: `^\+9665[0-9]{8}$`).
+  * `admin_password`: نص إلزامي، لا يقل عن 12 حرفاً ويحتوي على أحرف كبيرة وصغيرة وأرقام ورموز.
+- خطوات ومنطق التنفيذ البرمجي:
+  1. التحقق من سلامة البيانات المدخلة وتطابق الشروط.
+  2. الاستعلام في قاعدة البيانات للتأكد من عدم تسجيل السجل التجاري أو البريد مسبقاً.
+  3. توليد معرّف المنشأة الفريد بالصيغة: `TENANT-KSA-XX`.
+  4. تشفير كلمة المرور بخوارزمية Argon2id بمواصفات OWASP الموصى بها.
+  5. فتح معاملة ذرية موحدة بقاعدة البيانات (Atomic Transaction):
+     أ. إدراج سجل المنشأة بنمط التشغيل المحدد وحالة التفعيل `is_active = true`.
+     ب. إدراج حساب المسؤول الرئيسي في جدول `users` بدور `SUPER_ADMIN` وصلاحية `TENANT_ADMIN_ALL`.
+     ج. تهيئة الحسابات المحاسبية الأساسية وإنشاء قيد التكوين الأولي بسجل SHA-256 التشفيري.
+  6. اعتماد المعاملة وتوليد رمز جلسة JWT مشفر يحتوي على: `{ sub, tenant_id, mode, role }`.
+- المخرجات وعقد الاستجابة:
+  * كود استجابة HTTP: 201 Created.
+  * هيكل الاستجابة JSON:
+    {
+      "success": true,
+      "message": "تم إنشاء حساب المنشأة وتخصيص بيئة العمل بنجاح",
+      "tenant": {
+        "id": "TENANT-KSA-04",
+        "company_name": "شركة ركائز الشرق للخدمات اللوجستية",
+        "commercial_reg": "1010889922",
+        "operating_mode": "HYBRID",
+        "is_active": true
+      },
+      "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "token_type": "Bearer",
+      "expires_in": 86400
+    }
+- السيناريوهات السلبية ومعالجة الأخطاء:
+  * إدخال سجل تجاري غير صحيح: إرجاع HTTP 400 Bad Request مع رسالة الخطأ المحددة:
+    { "error_code": "ERR_VALIDATION_FAILED", "field_errors": { "commercial_reg": "رقم السجل التجاري يجب أن يتكون من 10 أرقام دقيقة" } }
+  * السجل التجاري مسجل مسبقاً: إرجاع HTTP 409 Conflict:
+    { "error_code": "ERR_TENANT_EXISTS", "message": "المنشأة مسجلة مسبقاً برقم السجل التجاري المدخل" }
+  * تعطل معاملة قاعدة البيانات: إلغاء المعاملة بالكامل (Rollback) وإرجاع HTTP 500 مع معرّف التتبع للخطأ.</div>
+
+<div class="spec-card">### FR-AUTH-002: التبديل اللحظي لنمط التشغيل وتكييف مساحة العمل
+- معرف المتطلب: FR-AUTH-002
+- الأهمية / الأولوية: عالية (Should-Have)
+- الفاعل الرئيسي: مدير النظام المعتمد (Super Admin)
+- الشروط المسبقة: مستخدم يحمل صلاحية `TENANT_ADMIN_ALL` يرسل طلباً عبر `PUT /api/tenants/:id/mode`.
+- المدخلات والتحقق من صحتها:
+  * `id`: معرّف المنشأة في المسار، يطابق `tenant_id` الخاص بالجلسة.
+  * `operating_mode`: نص إلزامي يقتصر على: `['DIRECT_FLEET', 'BROKERS_ONLY', 'HYBRID']`.
+- خطوات ومنطق التنفيذ البرمجي:
+  1. التحقق من تطابق هوية المستأجر وصلاحية المستخدم الإدارية.
+  2. تحديث حقل `operating_mode` في جدول المنشآت `tenants`.
+  3. بث حدث تغيير النمط عبر WebSocket لكافة جلسات المستخدمين التابعين للمنشأة.
+  4. في الواجهة الأمامية، إعادة تهيئة عناصر الشاشات تلقائياً:
+     - عند اختيار `DIRECT_FLEET`: حجب حقول السماسرة، وإبراز قطاعات الأسطول الخاص والمركبات المملوكة.
+     - عند اختيار `BROKERS_ONLY`: حجب سجلات صيانة المركبات المملوكة، وإبراز مستخلصات السماسرة ومطالبات التوريد.
+     - عند اختيار `HYBRID`: إظهار أشرطة التصفية المزدوجة التي تمكن المستخدم من فرز السائقين والعمليات بين الأسطول الخاص وسماسرة 3PL.
+- المخرجات وعقد الاستجابة:
+  * كود استجابة HTTP: 200 OK.
+  * هيكل الاستجابة JSON:
+    {
+      "success": true,
+      "message": "تم تحديث نمط تشغيل المنشأة بنجاح",
+      "tenant_id": "TENANT-KSA-01",
+      "new_operating_mode": "DIRECT_FLEET"
+    }
+- السيناريوهات السلبية ومعالجة الأخطاء:
+  * محاولة تغيير نمط منشأة أخرى: إرجاع HTTP 403 Forbidden وتدوين محاولة الاختراق في سجل الرقابة الأمني.</div>
+
+<hr />
+<h4>الوحدة الثانية (MOD-02): المؤشرات الميدانية المباشرة (Live Ops Dashboard)</h4>
+<div class="spec-card">### FR-LVOPS-001: رصد ومزامنة العمليات اللوجستية وتدفق الشحنات لحظياً
+- معرف المتطلب: FR-LVOPS-001
+- الأهمية / الأولوية: حرجة للغاية (Must-Have)
+- الفاعل الرئيسي: مدير العمليات الميدانية / الموزع المركزي
+- الشروط المسبقة: مستخدم مسجل يحمل صلاحية `LIVE_OPS_VIEW` يفتح شاشة `/live-ops`.
+- المدخلات والتحقق من صحتها:
+  * `channel_filter`: معامل اختياري في الرابط: `['ALL', 'DIRECT', 'BROKER']`.
+  * `date`: معامل التاريخ (افتراضياً: تاريخ اليوم الحالي بتوقيت مكة المكرمة UTC+3).
+- خطوات ومنطق التنفيذ البرمجي:
+  1. تطبيق فلترة RLS لقاعدة البيانات وفق `tenant_id`.
+  2. احتساب الإحصائيات التجميعية اللحظية:
+     أ. إجمالي الطلبات المنجزة اليوم عبر المنظومة.
+     ب. عدد السائقين المتصلين فعلياً ونسبتهم موزعين بين (أسطول خاص وسماسرة 3PL).
+     ج. نسبة الالتزام باتفاقيات مستوى الخدمة SLA: `(الطلبات المكتملة في الموعد / إجمالي الطلبات) * 100`.
+     د. حالة واستجابة قنوات التكامل التقني والـ Webhooks بالمللي ثانية.
+  3. تكييف مخرجات التجميع وفق نمط المنشأة المفعّل وفلتر القناة المختار.
+- المخرجات وعقد الاستجابة:
+  * كود استجابة HTTP: 200 OK.
+  * هيكل الاستجابة JSON:
+    {
+      "tenant_id": "TENANT-KSA-01",
+      "timestamp": "2026-10-21T18:00:00Z",
+      "active_mode": "HYBRID",
+      "metrics": {
+        "total_deliveries_today": 24850,
+        "active_drivers_count": 870,
+        "direct_fleet_drivers": 480,
+        "broker_fleet_drivers": 390,
+        "sla_compliance_rate": 98.4,
+        "fleet_utilization_pct": 92.1
+      },
+      "active_channels": [
+        {
+          "channel_id": "CHN-01",
+          "name": "🚗 أسطول الشركة الخاص — قطاع شمال الرياض",
+          "channel_type": "DIRECT",
+          "active_drivers": 280,
+          "completed_orders": 6420,
+          "sla_rate": 99.1,
+          "status": "OPTIMAL"
+        },
+        {
+          "channel_id": "CHN-02",
+          "name": "🤝 سمسار 3PL: شركة ركائز اللوجستية",
+          "channel_type": "BROKER",
+          "active_drivers": 360,
+          "completed_orders": 8100,
+          "sla_rate": 97.8,
+          "status": "SURGE_ACTIVE"
+        }
+      ]
+    }
+- السيناريوهات السلبية ومعالجة الأخطاء:
+  * تأخر استجابة تجميع البيانات (>1500 مللي ثانية): إرجاع آخر نسخة محفوظة في كاش Redis مع ترويسة `X-Asateel-Cache: STALE` لتفادي توقف الشاشة.</div>
+
+<hr />
+<h4>الوحدة الثالثة والرابعة (MOD-03 &amp; MOD-04): القنوات، العقود والتسعير الديناميكي</h4>
+<div class="spec-card">### FR-CONT-001: تكوين العقود وشرائح التسعير وبدلات الذروة والحوافز
+- معرف المتطلب: FR-CONT-001
+- الأهمية / الأولوية: حرجة (Must-Have)
+- الفاعل الرئيسي: المدقق المالي / مدير العقود والشركاء
+- الشروط المسبقة: مستخدم يحمل صلاحية `CONTRACTS_PRICING` يرسل طلباً لـ `POST /api/contracts`.
+- المدخلات والتحقق من صحتها:
+  * `partner_id`: نص إلزامي، يمثل قطاعاً خاصاً أو سمسار 3PL معتمداً.
+  * `contract_type`: خيار إلزامي من: `['PER_DROP', 'DEDICATED_MONTHLY', 'HYBRID_TIERED']`.
+  * `effective_start_date`: تاريخ إلزامي بصيغة ISO 8601.
+  * `effective_end_date`: تاريخ إلزامي أكبر من تاريخ البداية.
+  * `base_rate_sar`: رقم عشري إلزامي (من 0.00 إلى 1000.00 ريال).
+  * `surge_multiplier`: معامل الذروة (من 1.00 إلى 3.00)، القيمة الافتراضية 1.00.
+  * `volume_tiers`: مصفوفة كائنات اختيارية لشرائح التحفيز، كل شريحة تتضمن:
+    - `tier_min_orders`: عدد صحيح موجب.
+    - `tier_max_orders`: عدد صحيح أكبر من الحد الأدنى.
+    - `bonus_per_drop_sar`: قيمة المكافأة لكل طلب إضافي بالريال.
+- خطوات ومنطق التنفيذ البرمجي:
+  1. فحص تواريخ العقود السابقة للكيان للتأكد من عدم وجود تداخل زمني نشط.
+  2. إدراج بيانات العقد في جدول `partner_contracts`.
+  3. تفعيل قواعد التسعير بالكاش اللحظي ليتم استخدامها في محرك مطابقة الشيتات.
+  4. تسجيل قيد تشفيري بدفتر الأستاذ يوثق اعتماد لائحة التسعير الجديدة.
+- المخرجات وعقد الاستجابة:
+  * كود استجابة HTTP: 201 Created.
+  * هيكل الاستجابة JSON:
+    {
+      "contract_id": "CNT-2026-9041",
+      "partner_id": "PRT-3PL-02",
+      "contract_type": "HYBRID_TIERED",
+      "base_rate_sar": 14.50,
+      "surge_multiplier": 1.25,
+      "volume_tiers_count": 3,
+      "status": "ACTIVE"
+    }
+- السيناريوهات السلبية ومعالجة الأخطاء:
+  * تداخل عقدين نشطين لنفس الكيان: إرجاع HTTP 409 Conflict:
+    { "error_code": "ERR_CONTRACT_OVERLAP", "message": "يوجد عقد ساري المفعول لنفس القناة يغطي هذا النطاق الزمني" }</div>
+
+<hr />
+<h4>الوحدة الخامسة (MOD-05): استيعاب ومطابقة شيتات الإنجاز (Sheet Ingestion &amp; Reconciliation)</h4>
+<div class="spec-card">### FR-RECON-001: معالجة شيتات المنصات، المطابقة البصرية وكشف الفروقات
+- معرف المتطلب: FR-RECON-001
+- الأهمية / الأولوية: حرجة للغاية (Must-Have)
+- الفاعل الرئيسي: المدقق المالي / مسؤول العمليات
+- الشروط المسبقة: مستخدم يحمل صلاحية `SHEET_INGEST_RUN` يرسل طلباً لـ `POST /api/reconciliation/batches`.
+- المدخلات والتحقق من صحتها:
+  * `file`: ملف مرفق إلزامي بصيغة (.xlsx أو .csv)، الحجم الأقصى 25 ميجابايت.
+  * `channel_id`: معرّف القناة المشغلة، إلزامي.
+  * `sheet_date`: تاريخ تنفيذ الطلبات الموثقة بالشيت، إلزامي.
+  * `column_mappings`: كائن مطابقة الأعمدة بصيغة JSON:
+    - `order_id_col`: اسم عمود رقم الطلب بالشيت، إلزامي.
+    - `driver_id_col`: اسم عمود معرّف السائق بالشيت، إلزامي.
+    - `drop_timestamp_col`: اسم عمود وقت وتاريخ التسليم، إلزامي.
+    - `delivery_fee_col`: اسم عمود أجر التوصيل المحسوب بالشيت، اختياري.
+- خطوات ومنطق التنفيذ البرمجي:
+  1. التحقق من سلامة بنية الملف وخلوه من الماكرو الضار وقراءة صف الترويسات.
+  2. قراءة صفوف الشيت عبر المعالجة المتدفقة (Stream Ingestion) دون استهلاك الذاكرة.
+  3. لكل صف من البيانات:
+     أ. التحقق من وجود السائق بجدول سائقي المنشأة.
+     ب. فحص عدم تكرار رقم الطلب `order_id` مسبقاً (Deduplication).
+     ج. مقارنة وقت التسليم باللائحة السعرية المعتمدة بالعقد لحساب الاستحقاق الفعلي.
+     د. مقارنة القيمة المسجلة بالشيت بالقيمة المحسوبة نظامياً؛ وفي حال تجاوز الفرق 0.05 ريال يتم تصنيف الصف كـ "محل نزاع / فرق تسوية" (Discrepancy).
+  4. استخراج التقرير التجميعي وحفظ الدفعة في جداول `sheet_batches` و `reconciliation_items`.
+- المخرجات وعقد الاستجابة:
+  * كود استجابة HTTP: 200 OK.
+  * هيكل الاستجابة JSON:
+    {
+      "batch_id": "BATCH-2026-8819",
+      "channel_id": "CHN-02",
+      "total_records": 4850,
+      "reconciled_valid_count": 4812,
+      "discrepancy_count": 38,
+      "total_approved_sar": 72180.00,
+      "total_disputed_sar": 551.00,
+      "status": "RECONCILED_WITH_DISCREPANCIES"
+    }
+- السيناريوهات السلبية ومعالجة الأخطاء:
+  * عدم تعيين الأعمدة الإلزامية: إرجاع HTTP 422 Unprocessable Entity مع بيان النواقص.
+  * تلف بنية الملف: إرجاع HTTP 400 Bad Request:
+    { "error_code": "ERR_FILE_CORRUPTED", "message": "تعذر فك ترميز ملف الإكسل المدخل" }</div>
+
+<hr />
+<h4>الوحدة السادسة (MOD-06): شؤون السائقين ونماذج التشغيل (Driver Affairs &amp; HR)</h4>
+<div class="spec-card">### FR-DRV-001: تسجيل وتأهيل السائق وتحديد نموذج الأجر والتبعية
+- معرف المتطلب: FR-DRV-001
+- الأهمية / الأولوية: حرجة (Must-Have)
+- الفاعل الرئيسي: مسؤول الموارد البشرية / مشرف الحركة
+- الشروط المسبقة: مستخدم يحمل صلاحية `DRIVERS_MANAGE` يرسل طلباً لـ `POST /api/drivers`.
+- المدخلات والتحقق من صحتها:
+  * `full_name_ar`: نص إلزامي باللغة العربية، من 3 إلى 150 حرفاً.
+  * `national_iqama_id`: رقم الهوية الوطنية أو الإقامة، 10 أرقام دقيقة تبدأ بـ 1 أو 2.
+  * `mobile_number`: رقم جوال سعودي، تعبير نمطي: `^\+9665[0-9]{8}$`.
+  * `operating_model`: خيار إلزامي من: `['SALARY_PLUS_TARGET', 'COMMISSION_ONLY', 'HYBRID_GUARANTEED_FLOOR']`.
+  * `fixed_salary_sar`: الراتب الأساسي، إلزامي للنماذج التي تحتوي على راتب، أكبر من أو يساوي صفر.
+  * `target_orders_quota`: حد الطلبات الإلزامي (تارجت).
+  * `affiliation_type`: نوع التبعية، إلزامي: `['DIRECT_SPONSORED', '3PL_BROKER_DELEGATED']`.
+  * `broker_partner_id`: معرّف السمسار، إلزامي فقط إذا كانت التبعية لسماسرة 3PL.
+  * `bank_iban`: رقم الآيبان البنكي للسائق، 24 حرفاً ورقم تبدأ بـ `SA`.
+  * `iqama_expiry_date`: تاريخ انتهاء الهوية/الإقامة، إلزامي بصيغة ISO 8601.
+- خطوات ومنطق التنفيذ البرمجي:
+  1. التحقق من صحة رقم الهوية وفق خوارزمية Modulo-10 السعودية.
+  2. التحقق من عدم وجود سائق مسجل مسبقاً بنفس رقم الهوية لدى المنشأة.
+  3. حفظ ملف السائق بجدول `drivers` وربط حسابه البنكي وإعداد نموذج احتساب الراتب التلقائي.
+- المخرجات وعقد الاستجابة:
+  * كود استجابة HTTP: 201 Created.
+  * هيكل الاستجابة JSON:
+    {
+      "driver_id": "DRV-1094",
+      "full_name_ar": "عبد الله محمد الشهري",
+      "national_iqama_id": "1098273645",
+      "operating_model": "SALARY_PLUS_TARGET",
+      "affiliation_type": "DIRECT_SPONSORED",
+      "compliance_status": "VALID"
+    }
+- السيناريوهات السلبية ومعالجة الأخطاء:
+  * هوية مسجلة مسبقاً: إرجاع HTTP 409 Conflict:
+    { "error_code": "ERR_DRIVER_EXISTS", "message": "السائق مسجل مسبقاً بنفس رقم الهوية الوطنية أو الإقامة" }</div>
+
+<hr />
+<h4>الوحدة السابعة والثامنة (MOD-07 &amp; MOD-08): الأسطول والعهدة الميدانية الرقمية</h4>
+<div class="spec-card">### FR-FLT-001: توثيق فحص العهدة واستلام المركبة بالصور الأربعة والتوقيع
+- معرف المتطلب: FR-FLT-001
+- الأهمية / الأولوية: حرجة للغاية (Must-Have)
+- الفاعل الرئيسي: مهندس فحص الساحة / مشرف العهدة
+- الشروط المسبقة: مستخدم يحمل صلاحية `CUSTODY_HANDOVER` يرسل طلباً لـ `POST /api/custody/inspections`.
+- المدخلات والتحقق من صحتها:
+  * `vehicle_id`: معرّف المركبة، إلزامي.
+  * `driver_id`: معرّف السائق المستلم/المسلّم، إلزامي.
+  * `handover_type`: نوع المحضر، إلزامي: `['CHECK_OUT_DISPATCH', 'CHECK_IN_RETURN']`.
+  * `odometer_reading_km`: قراءة العداد الحالية بالكيلومتر، يجب أن تكون أكبر من أو تساوي آخر قراءة مسجلة.
+  * `fuel_level_pct`: مستوى الوقود كنسبة مئوية (من 0 إلى 100).
+  * `front_photo`: ملف صورة الواجهة الأمامية، إلزامي، من 100 كيلوبايت إلى 10 ميجابايت.
+  * `rear_photo`: ملف صورة الواجهة الخلفية، إلزامي.
+  * `right_side_photo`: ملف صورة الجانب الأيمن، إلزامي.
+  * `left_side_photo`: ملف صورة الجانب الأيسر، إلزامي.
+  * `digital_signature_data`: بيانات التوقيع الرقمي الحي للسائق (Base64 SVG).
+- خطوات ومنطق التنفيذ البرمجي:
+  1. التحقق من منطقية قراءة العداد مقارنة بآخر محضر للمركبة.
+  2. رفع الصور الأربعة إلى حاوية التخزين السحابي السيادي المشفر بمسار آمن:
+     `tenants/{tenant_id}/vehicles/{vehicle_id}/inspections/{timestamp}_{angle}.webp`
+  3. التأكد من نجاح حفظ كافة الصور الأربعة واكتمالها دون تلف.
+  4. تسجيل محضر العهدة في جدول `custody_inspections`.
+  5. تحديث جدول المركبات `vehicles`: تعديل السائق الحالي الحائز للمركبة، والعداد، وحالة العهدة.
+- المخرجات وعقد الاستجابة:
+  * كود استجابة HTTP: 201 Created.
+  * هيكل الاستجابة JSON:
+    {
+      "inspection_id": "CUST-2026-0914",
+      "vehicle_id": "VEH-1094",
+      "driver_id": "DRV-1094",
+      "handover_type": "CHECK_OUT_DISPATCH",
+      "odometer_km": 64820,
+      "photos_stored_count": 4,
+      "signature_verified": true,
+      "timestamp": "2026-10-21T18:30:00Z"
+    }
+- السيناريوهات السلبية ومعالجة الأخطاء:
+  * قراءة عداد أقل من المسجل سابقاً (شبهة تلاعب): إرجاع HTTP 400 Bad Request:
+    { "error_code": "ERR_INVALID_ODOMETER", "message": "قراءة العداد المدخلة أقل من القراءة السابقة للمركبة (64800 كم)" }
+  * نقص إحدى الصور الأربعة: إرجاع HTTP 422 Unprocessable Entity:
+    { "error_code": "ERR_INCOMPLETE_PHOTOS", "message": "التقاط كافة الصور الأربعة للمركبة إلزامي قانونياً لإتمام المحضر" }</div>
+
+<hr />
+<h4>الوحدة التاسعة (MOD-09): المخالفات المرورية ومطابقة ساهر (Traffic Violations)</h4>
+<div class="spec-card">### FR-VIOL-001: المطابقة الزمنية للمخالفات المرورية بالثانية وجدولة الاقتطاع
+- معرف المتطلب: FR-VIOL-001
+- الأهمية / الأولوية: عالية (Should-Have)
+- الفاعل الرئيسي: مسؤول الامتثال / المدقق المالي
+- الشروط المسبقة: استيراد مخالفات ساهر / منصة إيفاء عبر ملف أو ربط تقني.
+- المدخلات والتحقق من صحتها:
+  * `violation_number`: رقم المخالفة الحكومي الفريد، إلزامي (من 10 إلى 15 رقماً).
+  * `plate_characters_en`: أحرف وأرقام اللوحة بالإنجليزية، إلزامي.
+  * `violation_timestamp`: تاريخ ووقت المخالفة بالثانية بتوقيت مكة، إلزامي.
+  * `fine_amount_sar`: مبلغ الغرامة بالريال، إلزامي (لا يقل عن 50.00 ريال).
+  * `violation_city`: المدينة، إلزامي.
+- خطوات ومنطق التنفيذ البرمجي:
+  1. الاستعلام عن المركبة المطابقة لرقم اللوحة بالمنشأة.
+  2. الاستعلام في جدول محاضر العهدة `custody_inspections` لتحديد السائق الذي كان يحوز المركبة في تلك اللحظة بالثانية:
+     - إذا وُجد محضر استلام سابق ولم يُسجل محضر تسليم حتى وقت المخالفة، أو كان وقت المخالفة بين الاستلام والتسليم:
+       أ. إسناد المخالفة للسائق كمسؤولية مؤكدة (`LIABILITY_CONFIRMED`).
+       ب. إدراج قيد خصم مستقبلي في مسير الرواتب القادم للسائق.
+     - إذا كانت المركبة بالساحة أو بدون سائق مسند:
+       تسجيل المخالفة كعبء تشغيلي على المنشأة (`LIABILITY_COMPANY_EXPENSE`).
+- المخرجات وعقد الاستجابة:
+  * كود استجابة HTTP: 201 Created.
+  * هيكل الاستجابة JSON:
+    {
+      "violation_id": "VIO-2026-4410",
+      "violation_number": "104928172901",
+      "matched_vehicle_id": "VEH-1094",
+      "attributed_driver_id": "DRV-1094",
+      "attributed_driver_name": "عبد الله محمد الشهري",
+      "liability_status": "LIABILITY_CONFIRMED",
+      "fine_amount_sar": 300.00,
+      "scheduled_payroll_deduction": "2026-10"
+    }
+- السيناريوهات السلبية ومعالجة الأخطاء:
+  * تكرار رقم المخالفة: إرجاع HTTP 409 Conflict لمنع ازدواجية الخصم.</div>
+
+<hr />
+<h4>الوحدة العاشرة (MOD-10): مسيرات الرواتب وملفات حماية الأجور (WPS SIF Export)</h4>
+<div class="spec-card">### FR-PAY-001: احتساب مسير الأجور الشهري وتوليد ملف حماية الأجور الرسمي SIF
+- معرف المتطلب: FR-PAY-001
+- الأهمية / الأولوية: حرجة للغاية (Must-Have)
+- الفاعل الرئيسي: المدقق المالي / مدير الحسابات
+- الشروط المسبقة: مستخدم يحمل صلاحية `PAYROLL_WPS_EXEC` يرسل طلباً لـ `POST /api/payroll/cycles/:cycle_id/export-sif`.
+- المدخلات والتحقق من صحتها:
+  * `cycle_id`: معرّف دورة الرواتب الشهرية، إلزامي (مثال: `2026-10`).
+  * `establishment_wps_id`: رقم المنشأة في وزارة الموارد البشرية (10 أرقام)، إلزامي.
+  * `bank_routing_code`: الرمز المالي للبنك المعتمد من ساما (مثال: `RIBL`, `RJHI`, `NCBK`).
+  * `disbursement_date`: تاريخ الصرف البنكي الفعلي، إلزامي بصيغة YYYY-MM-DD.
+- خطوات ومنطق التنفيذ البرمجي:
+  1. استرجاع كافة بطاقات الأجور المعتمدة للدورة المحددة للسائقين التابعين للمنشأة.
+  2. التحقق من اكتمال البيانات البنكية لكل سائق: (صحة رقم الآيبان السعودي SA + 22 رقم، رقم الهوية الوطنية/الإقامة، الراتب الأساسي، بدل السكن، البدلات الأخرى، والاستقطاعات).
+  3. التحقق الرياضي الصارم من صحة صافي الراتب: `الصافي = الأساسي + السكن + البدلات - الاستقطاعات`.
+  4. تكوين السطر الأول (Header Record - السجل رقم 1):
+     `1,ESTABLISHMENT_ID,BANK_CODE,DISBURSEMENT_DATE,TOTAL_SALARIES,RECORD_COUNT,SAR`
+  5. تكوين أسطر الموظفين (Employee Records - السجل رقم 2):
+     `2,EMPLOYEE_ID,IBAN,NET_SALARY,BASIC,HOUSING,OTHER,DEDUCTIONS,EMPLOYEE_NAME`
+  6. تجميع الملف النصي بدون علامة ترتيب البايتات (BOM)، وترميز UTF-8، وفواصل أسطر `\r\n`.
+  7. تدوين قيد الاعتماد المالي في دفتر الأستاذ العام التشفيري.
+- المخرجات وعقد الاستجابة:
+  * كود استجابة HTTP: 200 OK.
+  * ترويسات الاستجابة:
+    - `Content-Type: text/plain; charset=utf-8`
+    - `Content-Disposition: attachment; filename="WPS_TENANT-KSA-01_202610.SIF"`
+  * عينة محتوى الملف الناتج:
+    1,7001928374,RIBL,20261028,184250.00,42,SAR
+    2,1098273645,SA4420000001098273645012,4250.00,3000.00,500.00,1050.00,300.00,Abdullah AlShehri
+    2,2088392014,SA1280000002088392014099,3900.00,3000.00,500.00,400.00,0.00,Mohammed Tariq
+- السيناريوهات السلبية ومعالجة الأخطاء:
+  * وجود آيبان بنكي غير مطابق للمواصفات: إرجاع HTTP 422 Unprocessable Entity مع بيان السائق المخالف.
+  * صافي راتب بالسالب: رفض العملية وإرجاع HTTP 400؛ حيث تمنع لوائح العمل والعمال وصندوق حماية الأجور إدراج رواتب سالبة.</div>
+
+<hr />
+<h4>الوحدة الحادية عشرة (MOD-11): سجل القيود المحاسبية التشفيري (SHA-256 Ledger)</h4>
+<div class="spec-card">### FR-LEDG-001: تسجيل القيود المحاسبية والرقابية غير القابلة للتعديل
+- معرف المتطلب: FR-LEDG-001
+- الأهمية / الأولوية: حرجة للغاية (Must-Have)
+- الفاعل الرئيسي: مشغل النظام المؤتمت / المدقق المالي المعتمد
+- الشروط المسبقة: حدوث حركة مالية، تعديل في عقد تسعير، اعتماد مسير رواتب، أو خصم مخالفة.
+- المدخلات والتحقق من صحتها:
+  * `entry_type`: نوع الحركة، إلزامي: `['PAYROLL_APPROVED', 'CONTRACT_MUTATED', 'VIOLATION_DEDUCTION', 'MANUAL_OVERRIDE']`.
+  * `account_debit`: رقم واسم الحساب المدين، إلزامي.
+  * `account_credit`: رقم واسم الحساب الدائن، إلزامي.
+  * `amount_sar`: القيمة المالية بالريال (أكبر من أو يساوي صفر).
+  * `entity_ref`: معرّف الكيان المعني بالحركة، إلزامي.
+  * `performer`: هوية واسم المستخدم المنفذ للعملية.
+- خطوات ومنطق التنفيذ البرمجي:
+  1. حجز قفل المعاملة على جدول `ledger_entries` للمنشأة الحالية منعاً لسباق التزامن.
+  2. الاستعلام عن آخر قيد مسجل للمنشأة لجلب تجزئته السابقة `prev_hash`؛ وفي حالة القيد الأول (Genesis) تُعين التجزئة بـ 64 صفراً.
+  3. توليد معرّف القيد الفريد بالصيغة: `GL-YYYY-XXXXXX`.
+  4. احتساب التجزئة التشفيرية SHA-256:
+     `sha256_hash = SHA256("${id}:${entry_type}:${amount_sar}:${prev_hash}")`
+  5. حفظ القيد مع التجزئة والتوقيت الزمني الدقيق.
+- المخرجات وعقد الاستجابة:
+  * كود استجابة HTTP: 201 Created.
+  * هيكل الاستجابة JSON:
+    {
+      "ledger_entry_id": "GL-2026-099125",
+      "prev_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256_hash": "7f83b1657ff1fc53b92dc18148a1d65dfc2d4b1fa3d677284addd200126d9069",
+      "immutable_verified": true,
+      "timestamp": "2026-10-21T18:45:00Z"
+    }
+- السيناريوهات السلبية ومعالجة الأخطاء:
+  * محاولة تعديل أو حذف أي صف في الجدول عبر استعلام مباشر: يتم رفضه فورياً عبر مشغلات قاعدة البيانات (Database Triggers) لمنع العبث الجنائي.</div>
+
+<hr />
+<h3>3.3 المتطلبات غير الوظيفية (Non-Functional Requirements - ISO/IEC 25010)</h3>
+<h4>3.3.1 الأداء وزمن الاستجابة (Performance &amp; Latency)</h4>
+<ul>
+<li><strong>أزمنة استجابة الـ API:</strong></li>
+<li>استعلامات القراءة المفردة (سائق، مركبة، عقد): يجب ألا يتجاوز زمن الاستجابة 120 مللي ثانية عند المئين الـ 95 ($P95 &lt; 120\text{ms}$).</li>
+<li>استعلامات التجميع والتقارير التحليلية: $P95 &lt; 250\text{ms}$.</li>
+<li>معالجة ومطابقة شيت يحتوي على 10,000 طلب: يجب أن يكتمل بالكامل في زمن لا يتعدى 30 ثانية.</li>
+<li><strong>استعلامات قاعدة البيانات:</strong> تنفيذ استعلامات الفهارس لا يتجاوز 15 مللي ثانية لـ 99% من العمليات.</li>
+<li><strong>القدرة الاستيعابية:</strong> قدرة معالجة مستمرة لا تقل عن 1,500 طلب كتابة في الثانية و 5,000 طلب قراءة في الثانية لكل عقدة خادم.</li>
+</ul>
+<h4>3.3.2 التزامن وقابلية التوسع (Concurrency &amp; Scalability)</h4>
+<ul>
+<li><strong>الاتصالات المتزامنة:</strong> دعم ما لا يقل عن 10,000 جلسة WebSocket نشطة في نفس اللحظة دون هبوط معدل تحديث البيانات اللحظية عن ثانية واحدة.</li>
+<li><strong>التوسع الأفقي المؤتمت:</strong> تصميم الخدمات لتكون عديمة الحالة (Stateless) تتيح التوسع التلقائي عبر مجموعات الحاويات (Auto-scaling) عند بلوغ المعالج 70% أو الذاكرة 80%.</li>
+</ul>
+<h4>3.3.3 الموثوقية والتوافرية واستمرارية الأعمال (Reliability &amp; Availability)</h4>
+<ul>
+<li><strong>معدل التوافرية السنوي (SLA):</strong> لا يقل عن 99.95% على مدار العام.</li>
+<li><strong>متوسط زمن استعادة الخدمة (MTTR):</strong> أقل من 15 دقيقة في حالات الانقطاع غير المخطط لها.</li>
+<li><strong>نقطة الاستعادة القصوى المقبولة (RPO):</strong> لا تتجاوز دقيقة واحدة ($RPO \le 1.0\text{ min}$) عبر التكرار المتزامن لسجلات قاعدة البيانات (WAL Replication).</li>
+<li><strong>زمن الاستعادة الأقصى المقبول (RTO):</strong> لا يتجاوز 5 دقائق للتحويل التلقائي لقاعدة البيانات البديلة.</li>
+</ul>
+<h4>3.3.4 الأمان والامتثال وحماية البيانات (Security &amp; Privacy)</h4>
+<ul>
+<li><strong>التشفير أثناء التخزين (Data-at-Rest):</strong> تشفير كافة وسائط التخزين وقواعد البيانات والنسخ الاحتياطية بخوارزمية AES-256 بمفاتيح تدار داخل وحدات أمان عتادية (HSM) سعودية.</li>
+<li><strong>التشفير أثناء النقل (Data-in-Transit):</strong> فرض بروتوكول TLS 1.3 مع حظر البروتوكولات القديمة (TLS 1.0 و 1.1) نهائياً.</li>
+<li><strong>أمان الجلسات:</strong> استخدام رموز JWT موقعة بخوارزمية ECDSA غير المتناظرة تنتهي صلاحيتها خلال 15 دقيقة، مع رموز تجديد مشفرة تنتهي خلال 7 أيام وتخضع للتدوير الإلزامي عند الاستخدام.</li>
+<li><strong>الحماية من الثغرات البرمجية:</strong> تنقية كافة المدخلات ومنع ثغرات الحقن (SQLi) وهجمات عبر المواقع (XSS) متوافقاً مع المستوى الثالث من معايير OWASP ASVS.</li>
+</ul>
+<h4>3.3.5 قابلية الصيانة والمراقبة والشفافية (Observability &amp; Maintainability)</h4>
+<ul>
+<li><strong>التسجيل الهيكلي (Structured Logging):</strong> تصدير سجلات النظام بصيغة JSON متضمنة: الطابع الزمني، معرّف المستأجر، معرّف التتبع الموحد (<code>trace_id</code>)، الوحدة البرمجية، ورسالة الخطأ.</li>
+<li><strong>فحوصات الصحة المؤتمتة:</strong> توفير منافذ فحص دورية مستقلة للحاويات: <code>/health/liveness</code> و <code>/health/readiness</code>.</li>
+</ul>
+<hr />
+<h3>3.4 نماذج البيانات ومتطلبات قواعد البيانات (Data Models &amp; Schemas)</h3>
+<h4>3.4.1 مخطط علاقات الكيانات (Entity-Relationship Diagram)</h4>
+<div class="diagram-card"><span class="diagram-badge">مخطط هيكلي ومعماري (Architecture Diagram)</span><pre style="margin:4pt 0; padding:0; background:transparent!important; color:#0f172a!important;"><code>erDiagram
+    TENANTS ||--o{ USERS : "يحتوي على"
+    TENANTS ||--o{ DELIVERY_PARTNERS : "يتعاقد مع"
+    TENANTS ||--o{ DRIVERS : "يوظف أو يسند"
+    TENANTS ||--o{ VEHICLES : "يمتلك أو يستأجر"
+    TENANTS ||--o{ LEDGER_ENTRIES : "يوثق في"
+
+    DELIVERY_PARTNERS ||--o{ PARTNER_CONTRACTS : "يحدد له"
+    DELIVERY_PARTNERS ||--o{ SHEET_BATCHES : "يرفع له"
+
+    DRIVERS ||--o{ CUSTODY_INSPECTIONS : "يحوز عبر"
+    DRIVERS ||--o{ TRAFFIC_VIOLATIONS : "يتحمل"
+    DRIVERS ||--o{ PAYROLL_ITEMS : "يستلم"
+
+    VEHICLES ||--o{ CUSTODY_INSPECTIONS : "تُفحص في"
+    VEHICLES ||--o{ TRAFFIC_VIOLATIONS : "تُرتكب بها"
+
+    SHEET_BATCHES ||--o{ RECONCILIATION_ITEMS : "تتضمن"</code></pre></div>
+
+<h4>3.4.2 الجداول وقواعد البيانات الأساسية</h4>
+<ol>
+<li><strong>جدول المنشآت (<code>tenants</code>):</strong></li>
+<li>المعرّف الأساسي: <code>id</code> (VARCHAR 36).</li>
+<li>الحقول: اسم الشركة <code>company_name</code>، رقم السجل التجاري <code>commercial_reg</code> (فريد)، نمط التشغيل <code>operating_mode</code>، ترخيص النقل <code>tga_license</code>، ورقم المنشأة بحماية الأجور <code>wps_establishment_id</code>.</li>
+<li><strong>جدول المستخدمين والمشرفين (<code>users</code>):</strong></li>
+<li>المعرّف: <code>id</code>، معرف المنشأة: <code>tenant_id</code> (مفتاح أجنبي ملزم لـ RLS).</li>
+<li>الحقول: الرقم الوظيفي <code>employee_code</code>، الاسم الكامل <code>full_name</code>، المسمى الوظيفي <code>job_title</code>، البريد <code>email</code>، رقم الهوية <code>national_id</code>، الدور <code>role</code>، ومصفوفة الصلاحيات المخصصة <code>permissions</code> (JSONB).</li>
+<li><strong>جدول السائقين (<code>drivers</code>):</strong></li>
+<li>المعرّف: <code>id</code>، معرف المنشأة: <code>tenant_id</code>.</li>
+<li>الحقول: رقم الهوية/الإقامة <code>national_iqama_id</code>، الاسم العربي <code>full_name_ar</code>، الجوال <code>mobile_number</code>، نموذج التشغيل <code>operating_model</code>، التبعية <code>affiliation_type</code>، معرّف السمسار إن وجد <code>broker_partner_id</code>، والآيبان البنكي <code>bank_iban</code>.</li>
+<li><strong>جدول المركبات والأسطول (<code>vehicles</code>):</strong></li>
+<li>المعرّف: <code>id</code>، معرف المنشأة: <code>tenant_id</code>.</li>
+<li>الحقول: أرقام اللوحة <code>plate_digits</code>، حروف اللوحة العربية <code>plate_letters_ar</code>، حروف اللوحة الإنجليزية <code>plate_letters_en</code>، الصانع <code>make</code>، الطراز <code>model</code>، سنة الصنع <code>year</code>، قراءة العداد <code>current_mileage</code>، وتاريخ انتهاء الفحص الدوري <code>mvpi_valid_until</code>.</li>
+<li><strong>جدول محاضر العهدة الميدانية (<code>custody_inspections</code>):</strong></li>
+<li>المعرّف: <code>id</code>، معرف المنشأة: <code>tenant_id</code>، معرف المركبة: <code>vehicle_id</code>، ومعرف السائق: <code>driver_id</code>.</li>
+<li>الحقول: نوع المحضر <code>handover_type</code> (استلام/تسليم)، قراءة العداد <code>odometer_reading</code>، روابط الصور الأربعة المشفرة (<code>front_photo_url</code>, <code>rear_photo_url</code>, <code>right_side_photo_url</code>, <code>left_side_photo_url</code>)، والتوقيع الرقمي <code>signature_data</code>.</li>
+<li><strong>جدول دفتر الأستاذ التشفيري (<code>ledger_entries</code>):</strong></li>
+<li>المعرّف: <code>id</code>، معرف المنشأة: <code>tenant_id</code>.</li>
+<li>الحقول: تاريخ ووقت المعاملة <code>timestamp</code>، نوع الحركة <code>entry_type</code>، الحساب المدين <code>account_debit</code>، الحساب الدائن <code>account_credit</code>، المبلغ بالريال <code>amount_sar</code>، الكيان المرجعي <code>entity_ref</code>، المنفذ <code>performer</code>، تجزئة القيد السابق <code>prev_hash</code>، وتجزئة القيد الحالية <code>sha256_hash</code>.</li>
+</ol>
+<h4>3.4.3 سياسات حفظ البيانات والخصوصية والأرشفة</h4>
+<ul>
+<li><strong>فترة حفظ السجلات المالية:</strong> استناداً لأنظمة هيئة الزكاة والضريبة والجمارك (ZATCA) ووزارة الموارد البشرية، تُحفظ كافة مسيرات الرواتب والشيتات والقيود المحاسبية لمدة خمس (5) سنوات كاملة قابلة للاستعلام السريع.</li>
+<li><strong>عدم جواز الحذف للقيود التشفيرية:</strong> يُمنع منعاً باتاً تعديل أو حذف أي صف من جدول <code>ledger_entries</code>، ويقتصر الإجراء بعد انقضاء المدة النظامية على النقل للأرشيف البارد (WORM Storage).</li>
+<li><strong>الحذف المنطقي (Soft Deletes):</strong> تعتمد كافة الجداول التشغيلية (السائقين، المركبات، والشركاء) على عمود <code>deleted_at</code>؛ ويُحظر الحذف الفيزيائي نهائياً لحماية الترابط التاريخي للمطابقات.</li>
+</ul>
+<hr />
+<h2>4. الحوكمة ومصفوفة تتبع المتطلبات (RTM)</h2>
+<h3>4.1 مصفوفة تتبع المتطلبات (Requirements Traceability Matrix)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">معرّف المتطلب</th>
+<th style="text-align: left;">عنوان الميزة الوظيفية</th>
+<th style="text-align: left;">الهدف التشغيلي المؤسسي</th>
+<th style="text-align: left;">الوحدة البرمجية</th>
+<th style="text-align: left;">طريقة التحقق والاختبار</th>
+<th style="text-align: left;">معرّف حالة الاختبار المؤتمتة</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>FR-AUTH-001</strong></td>
+<td style="text-align: left;">تسجيل المنشآت والأنماط</td>
+<td style="text-align: left;">تأهيل العملاء والعزل السيادي (RLS)</td>
+<td style="text-align: left;">MOD-01 الهوية</td>
+<td style="text-align: left;">اختبار تكاملي و E2E</td>
+<td style="text-align: left;"><code>TC-AUTH-REG-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-AUTH-002</strong></td>
+<td style="text-align: left;">تبديل نمط التشغيل اللحظي</td>
+<td style="text-align: left;">تكييف واجهات وقواعد النمط الثلاثي</td>
+<td style="text-align: left;">MOD-01 الهوية</td>
+<td style="text-align: left;">اختبار تكاملي وفحص بصري</td>
+<td style="text-align: left;"><code>TC-AUTH-MODE-02</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-LVOPS-001</strong></td>
+<td style="text-align: left;">رصد العمليات اللحظي</td>
+<td style="text-align: left;">الرقابة الميدانية وضبط معايير SLA</td>
+<td style="text-align: left;">MOD-02 المؤشرات الحية</td>
+<td style="text-align: left;">اختبار أحمال وقنوات WebSockets</td>
+<td style="text-align: left;"><code>TC-OPS-TELE-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-CONT-001</strong></td>
+<td style="text-align: left;">تكوين العقود والتسعير</td>
+<td style="text-align: left;">إدارة العمولات وبدلات الذروة والحوافز</td>
+<td style="text-align: left;">MOD-04 العقود</td>
+<td style="text-align: left;">اختبار وحدات وتحليل قيم حدية</td>
+<td style="text-align: left;"><code>TC-CNT-CALC-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-RECON-001</strong></td>
+<td style="text-align: left;">استيعاب ومطابقة الشيتات</td>
+<td style="text-align: left;">مطابقة إنجاز المنصات وكشف الفروقات</td>
+<td style="text-align: left;">MOD-05 المطابقة</td>
+<td style="text-align: left;">اختبار تدفق ومعالجة ملفات ضخمة</td>
+<td style="text-align: left;"><code>TC-RCN-PARS-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-DRV-001</strong></td>
+<td style="text-align: left;">تسجيل وتأهيل السائقين</td>
+<td style="text-align: left;">إدارة الكوادر ونماذج احتساب الرواتب</td>
+<td style="text-align: left;">MOD-06 الكوادر البشرية</td>
+<td style="text-align: left;">اختبار تكاملي للتحقق من الهويات</td>
+<td style="text-align: left;"><code>TC-DRV-ONBD-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-FLT-001</strong></td>
+<td style="text-align: left;">العهدة الرقمية بالصور الأربعة</td>
+<td style="text-align: left;">حماية أصول الأسطول وإثبات الاستلام</td>
+<td style="text-align: left;">MOD-08 العهدة الميدانية</td>
+<td style="text-align: left;">محاكاة متصفح الجوال واختبار الكاميرا</td>
+<td style="text-align: left;"><code>TC-CUST-INSP-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-VIOL-001</strong></td>
+<td style="text-align: left;">مطابقة المخالفات المرورية</td>
+<td style="text-align: left;">ربط مخالفات ساهر زمنياً بالثانية واقتطاعها</td>
+<td style="text-align: left;">MOD-09 المخالفات</td>
+<td style="text-align: left;">اختبار تطابق الفترات الزمنية</td>
+<td style="text-align: left;"><code>TC-VIO-TEMPR-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-PAY-001</strong></td>
+<td style="text-align: left;">تصدير ملفات WPS SIF</td>
+<td style="text-align: left;">الامتثال لنظام حماية الأجور السعودي</td>
+<td style="text-align: left;">MOD-10 الرواتب</td>
+<td style="text-align: left;">فاحص مطابقة بنية الملف البنكي</td>
+<td style="text-align: left;"><code>TC-PAY-SIF-01</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>FR-LEDG-001</strong></td>
+<td style="text-align: left;">سجل القيود التشفيري</td>
+<td style="text-align: left;">الحماية من التلاعب والتدقيق الجنائي</td>
+<td style="text-align: left;">MOD-11 دفتر الأستاذ</td>
+<td style="text-align: left;">اختبار كسر والتحقق من سلسلة SHA-256</td>
+<td style="text-align: left;"><code>TC-LEDG-HASH-01</code></td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 إجراءات التحكم في التغيير (Change Control Procedure)</h3>
+<p>أي تعديل أو إضافة على المتطلبات المحددة في هذه الوثيقة يجب أن يتبع الإجراءات الرسمية التالية:<br />
+1. <strong>تقديم طلب التغيير (Change Request - CR):</strong> يقدم الطرف المعني نموذج طلب رسمي يوضح: المتطلب المتأثر، المبرر التشغيلي، وتقييم الأثر المالي والتقني.<br />
+2. <strong>المراجعة المعمارية:</strong> يقوم كبير مهندسي الحلول وقائد الفريق البرمجي بدراسة تأثير التغيير على جداول قواعد البيانات، أداء النظام، وعزل المستأجرين.<br />
+3. <strong>المراجعة القانونية والرقابية:</strong> يتأكد مسؤول الامتثال من توافق التعديل مع متطلبات الهيئة العامة للنقل، وزارة الموارد البشرية، وهيئة الزكاة.<br />
+4. <strong>الاعتماد وتحديث الإصدار:</strong> يتم اعتماد التعديل وتحديث رقم الإصدار وفق معيار (Semantic Versioning):<br />
+   - إصدار فرعي طفيف (<code>v1.0.x</code>): للتوضيحات وإحكام قيود التحقق دون تعديل هيكلي.<br />
+   - إصدار ثانوي (<code>v1.x.0</code>): لإضافة ميزات جديدة أو تقارير تنظيمية إضافية متوافقة مع الإصدار السابق.<br />
+   - إصدار رئيسي (<code>vx.0.0</code>): في حال حدوث تعديل جوهري في نماذج البيانات أو كسر للتوافق السابق.<br />
+5. <strong>تحديث حالات الاختبار في الـ CI/CD:</strong> يُلزم بتحديث أو إضافة حالات الاختبار المؤتمتة المقابلة في بيئة النشر المستمر قبل إطلاق التعديل في الإنتاج.</p>
+<hr />
+<p><strong>[نهاية وثيقة مواصفات متطلبات البرمجيات الرسمية - ASATEEL-SRS-2026-AR-V1.0]</strong></p>
+</body>
+</html>

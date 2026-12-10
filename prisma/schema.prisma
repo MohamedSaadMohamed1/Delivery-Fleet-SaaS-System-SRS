@@ -1,0 +1,512 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tenant {
+  id                   String   @id
+  company_name         String
+  brand_short          String?
+  operating_mode       String   @default("HYBRID")
+  subscription_tier    String   @default("ENTERPRISE_UNLIMITED")
+  commercial_reg       String?
+  tga_license          String?
+  wps_establishment_id String?
+  admin_name           String?
+  admin_email          String?
+  is_active            Boolean  @default(true)
+  extra_data           Json     @default("{}")
+  created_at           DateTime @default(now())
+  updated_at           DateTime @updatedAt
+
+  users            User[]
+  drivers          Driver[]
+  vehicles         Vehicle[]
+  partners         DeliveryPartner[]
+  contracts        PartnerContract[]
+  importTemplates  PartnerImportTemplate[]
+  custodyLogs      VehicleCustodyLog[]
+  violations       TrafficViolation[]
+  sheetQueues      SheetProcessingQueue[]
+  paystubs         DriverPaystub[]
+  ledgerEntries    LedgerEntry[]
+  trips            DriverTrip[]
+  breadcrumbs      TripBreadcrumb[]
+  refreshTokens    RefreshToken[]
+  driverRefreshTokens DriverRefreshToken[]
+  idempotencyRecords  IdempotencyRecord[]
+  fleetPolicies       FleetPolicy[]
+  fleetEquipment      FleetEquipment[]
+  maintenanceWorkOrders MaintenanceWorkOrder[]
+  fleetIncidents        FleetIncident[]
+  driverDeductionPlans  DriverDeductionPlan[]
+
+  @@map("tenants")
+}
+
+model User {
+  id                 String   @id
+  tenant_id          String
+  full_name          String
+  email              String   @unique
+  password_hash      String
+  national_id        String?  @default("")
+  role               String   @default("SUPER_ADMIN")
+  role_label         String?
+  department         String?
+  phone              String?  @default("")
+  branch             String?
+  last_login         String?
+  actions_count      Int      @default(0)
+  security_clearance String?
+  permissions        Json     @default("[]")
+  is_active          Boolean  @default(true)
+  status_label       String?  @default("نشط")
+  extra_data         Json     @default("{}")
+  created_at         DateTime @default(now())
+  updated_at         DateTime @updatedAt
+
+  tenant        Tenant         @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+  refreshTokens RefreshToken[]
+
+  @@index([tenant_id])
+  @@map("users")
+}
+
+model RefreshToken {
+  id         String    @id
+  user_id    String
+  tenant_id  String
+  token_hash String    @unique
+  expires_at DateTime
+  revoked_at DateTime?
+  created_at DateTime  @default(now())
+
+  user   User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, user_id])
+  @@map("refresh_tokens")
+}
+
+model Driver {
+  id                    String   @id
+  tenant_id             String
+  full_name             String
+  nationality           String?  @default("سعودي")
+  national_id_iqama     String
+  phone                 String?  @default("")
+  iqama_image_key       String?
+  iqama_expiry_date     String?
+  license_image_key     String?
+  license_expiry_date   String?
+  tga_card_number       String?
+  sponsorship_type      String?
+  scheme_type           String?  @default("FIXED_PLUS_TIERED_BONUS")
+  base_salary           Float    @default(0)
+  monthly_target_orders Int      @default(0)
+  iban                  String?
+  assigned_partner_id   String?  @default("")
+  assigned_partner_name String?  @default("")
+  assigned_vehicle_id   String?  @default("")
+  assigned_vehicle_plate String? @default("غير معينة")
+  wallet_balance        Float    @default(0)
+  compliance_status     String   @default("COMPLIANT")
+  status                String   @default("ACTIVE")
+  status_label          String?  @default("نشط ميدانياً")
+  allowed_vehicle_types String[] @default(["CAR"])
+  license_expiries      Json     @default("{}")
+  password_hash         String?
+  fcm_token             String?
+  device_id             String?
+  token_version         Int      @default(1)
+  failed_login_attempts Int      @default(0)
+  locked_until          DateTime?
+  extra_data            Json     @default("{}")
+  created_at            DateTime @default(now())
+  updated_at            DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@unique([tenant_id, national_id_iqama])
+  @@index([tenant_id, status])
+  @@index([tenant_id, created_at(sort: Desc)])
+  @@map("drivers")
+}
+
+model Vehicle {
+  id                       String   @id
+  tenant_id                String
+  plate_number             String
+  model                    String?
+  year                     Int?
+  vin                      String?
+  vehicle_type             String   @default("CAR")
+  power_source             String   @default("PETROL")
+  specs                    Json     @default("{}")
+  maintenance_interval_km  Int      @default(10000)
+  next_service_odometer_km Int      @default(0)
+  status                   String   @default("AVAILABLE")
+  assigned_driver_id       String?
+  odometer_km              Int      @default(0)
+  extra_data               Json     @default("{}")
+  created_at               DateTime @default(now())
+  updated_at               DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, status])
+  @@index([tenant_id, vehicle_type, status])
+  @@index([tenant_id, created_at(sort: Desc)])
+  @@map("vehicles")
+}
+
+model DeliveryPartner {
+  id          String   @id
+  tenant_id   String
+  name        String
+  entity_kind String   @default("BROKER_3PL")
+  status      String   @default("ACTIVE")
+  extra_data  Json     @default("{}")
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id])
+  @@map("delivery_partners")
+}
+
+model PartnerContract {
+  id         String   @id
+  tenant_id  String
+  partner_id String?
+  title      String?
+  status     String   @default("ACTIVE")
+  extra_data Json     @default("{}")
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id])
+  @@map("partner_contracts")
+}
+
+model PartnerImportTemplate {
+  id         String   @id
+  tenant_id  String
+  partner_id String?
+  name       String?
+  extra_data Json     @default("{}")
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id])
+  @@map("partner_import_templates")
+}
+
+model VehicleCustodyLog {
+  id                   String   @id
+  tenant_id            String
+  driver_id            String?
+  vehicle_id           String?
+  vehicle_type         String   @default("CAR")
+  equipment_id         String?
+  odometer_discrepancy Float?
+  gps_calculated_km    Float?
+  action_type          String   @default("CHECKOUT")
+  status               String   @default("ACTIVE")
+  extra_data           Json     @default("{}")
+  created_at           DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, driver_id])
+  @@index([tenant_id, driver_id, created_at(sort: Desc)])
+  @@index([tenant_id, created_at(sort: Desc)])
+  @@map("vehicle_custody_logs")
+}
+
+model TrafficViolation {
+  id           String   @id
+  tenant_id    String
+  driver_id    String?
+  vehicle_id   String?
+  plate_number String?
+  amount_sar   Float    @default(0)
+  status       String   @default("PENDING")
+  extra_data   Json     @default("{}")
+  created_at   DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, status])
+  @@index([tenant_id, driver_id, status])
+  @@index([tenant_id, created_at(sort: Desc)])
+  @@map("traffic_violations")
+}
+
+model SheetProcessingQueue {
+  id         String   @id
+  tenant_id  String
+  partner_id String?
+  filename   String?
+  status     String   @default("QUEUED")
+  extra_data Json     @default("{}")
+  created_at DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id])
+  @@map("sheet_processing_queues")
+}
+
+model DriverPaystub {
+  id          String   @id
+  tenant_id   String
+  driver_id   String?
+  period      String?
+  base_salary Float    @default(0)
+  net_payout  Float    @default(0)
+  status      String   @default("DRAFT")
+  extra_data  Json     @default("{}")
+  created_at  DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, driver_id])
+  @@index([tenant_id, driver_id, period])
+  @@index([tenant_id, created_at(sort: Desc)])
+  @@map("driver_paystubs")
+}
+
+model LedgerEntry {
+  id                 String   @id
+  seq                Int      @default(autoincrement())
+  tenant_id          String
+  timestamp          DateTime @default(now())
+  entry_type         String
+  account_debit      String
+  account_credit     String
+  amount_sar         Float    @default(0)
+  entity_ref         String
+  performer          String
+  prev_hash          String
+  sha256_hash        String
+  immutable_verified Boolean  @default(true)
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, seq(sort: Desc)])
+  @@index([tenant_id, entry_type])
+  @@map("ledger_entries")
+}
+
+model DriverTrip {
+  id         String   @id
+  tenant_id  String
+  driver_id  String
+  status     String   @default("ASSIGNED")
+  extra_data Json     @default("{}")
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, driver_id, status])
+  @@index([tenant_id, driver_id, created_at(sort: Desc)])
+  @@index([tenant_id, created_at(sort: Desc)])
+  @@map("driver_trips")
+}
+
+model TripBreadcrumb {
+  id          String   @id
+  tenant_id   String
+  driver_id   String
+  trip_id     String?
+  lat         Float
+  lng         Float
+  speed       Float    @default(0)
+  recorded_at DateTime @default(now())
+  extra_data  Json     @default("{}")
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, driver_id, recorded_at(sort: Desc)])
+  @@map("trip_breadcrumbs")
+}
+
+model DriverRefreshToken {
+  id         String    @id
+  driver_id  String
+  tenant_id  String
+  token_hash String    @unique
+  device_id  String?
+  expires_at DateTime
+  revoked_at DateTime?
+  created_at DateTime  @default(now())
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, driver_id])
+  @@map("driver_refresh_tokens")
+}
+
+model IdempotencyRecord {
+  id            String   @id
+  tenant_id     String
+  key           String
+  method        String
+  path          String
+  status_code   Int      @default(200)
+  response_json Json
+  expires_at    DateTime
+  created_at    DateTime @default(now())
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@unique([tenant_id, key])
+  @@index([expires_at])
+  @@map("idempotency_records")
+}
+
+model FleetPolicy {
+  id                      String   @id @default(uuid())
+  tenant_id               String
+  vehicle_type            String
+  overspeed_limit_kmh        Int      @default(120)
+  maintenance_interval_km    Int      @default(10000)
+  warning_threshold_km       Int      @default(1000)
+  auto_block_overdue_km      Int      @default(500)
+  max_accident_deduction_pct Int      @default(25)
+  daily_allowance_sar        Decimal  @default(0) @db.Decimal(10, 2)
+  required_safety_items   String[] @default([])
+  inspection_schema       Json     @default("[]")
+  is_active               Boolean  @default(true)
+  created_at              DateTime @default(now())
+  updated_at              DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@unique([tenant_id, vehicle_type])
+  @@index([tenant_id, is_active])
+  @@map("fleet_policies")
+}
+
+model FleetEquipment {
+  id                  String   @id @default(uuid())
+  tenant_id           String
+  equipment_type      String   @default("THERMAL_BOX")
+  serial_number       String
+  status              String   @default("AVAILABLE")
+  hygiene_verified    Boolean  @default(false)
+  assigned_driver_id  String?
+  assigned_custody_id String?
+  specs               Json     @default("{}")
+  created_at          DateTime @default(now())
+  updated_at          DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@unique([tenant_id, serial_number])
+  @@index([tenant_id, status])
+  @@map("fleet_equipment")
+}
+
+model MaintenanceWorkOrder {
+  id                    String    @id
+  tenant_id             String
+  vehicle_id            String
+  vehicle_type          String    @default("CAR")
+  category              String    @default("PERIODIC_SERVICE")
+  status                String    @default("SCHEDULED")
+  reported_by_driver_id String?
+  incident_id           String?
+  workshop_name         String?
+  odometer_at_service   Int       @default(0)
+  checklist_items       Json      @default("[]")
+  parts_cost_sar        Decimal   @default(0) @db.Decimal(10, 2)
+  labor_cost_sar        Decimal   @default(0) @db.Decimal(10, 2)
+  total_cost_sar        Decimal   @default(0) @db.Decimal(10, 2)
+  cost_bearer           String    @default("COMPANY")
+  invoice_image_key     String?
+  warranty_until_km     Int?
+  warranty_until_date   String?
+  notes                 String?
+  started_at            DateTime?
+  completed_at          DateTime?
+  created_at            DateTime  @default(now())
+  updated_at            DateTime  @updatedAt
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, vehicle_id, status])
+  @@index([tenant_id, category, created_at(sort: Desc)])
+  @@map("maintenance_work_orders")
+}
+
+model FleetIncident {
+  id                     String   @id
+  tenant_id              String
+  vehicle_id             String
+  vehicle_type           String   @default("CAR")
+  driver_id              String
+  custody_id             String?
+  work_order_id          String?
+  incident_type          String   @default("ACCIDENT")
+  severity               String   @default("MEDIUM")
+  status                 String   @default("REPORTED")
+  location_lat           Float?
+  location_lng           Float?
+  location_address       String?
+  najm_report_number     String?
+  description            String
+  photo_keys             String[] @default([])
+  estimated_cost_sar     Decimal  @default(0) @db.Decimal(10, 2)
+  final_repair_cost_sar  Decimal  @default(0) @db.Decimal(10, 2)
+  insurance_covered_sar  Decimal  @default(0) @db.Decimal(10, 2)
+  insurance_deductible   Decimal? @db.Decimal(10, 2)
+  driver_fault_pct       Int      @default(100)
+  driver_liability_sar   Decimal  @default(0) @db.Decimal(10, 2)
+  company_liability_sar  Decimal  @default(0) @db.Decimal(10, 2)
+  replacement_vehicle_id String?
+  dispute_reason         String?
+  extra_data             Json     @default("{}")
+  created_at             DateTime @default(now())
+  updated_at             DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, driver_id, status])
+  @@index([tenant_id, incident_type, created_at(sort: Desc)])
+  @@map("fleet_incidents")
+}
+
+model DriverDeductionPlan {
+  id                      String   @id
+  tenant_id               String
+  driver_id               String
+  incident_id             String
+  total_amount_sar        Decimal  @default(0) @db.Decimal(10, 2)
+  remaining_amount_sar    Decimal  @default(0) @db.Decimal(10, 2)
+  monthly_installment_sar Decimal  @default(0) @db.Decimal(10, 2)
+  installments_total      Int      @default(1)
+  installments_paid       Int      @default(0)
+  status                  String   @default("ACTIVE")
+  deduction_history       Json     @default("[]")
+  created_at              DateTime @default(now())
+  updated_at              DateTime @updatedAt
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, driver_id, status])
+  @@index([tenant_id, created_at(sort: Asc)])
+  @@map("driver_deduction_plans")
+}
